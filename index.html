@@ -3,29 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#132238" />
+  <meta name="theme-color" content="#0f4c5c" />
   <title>Smart Excess Cash Detection System</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #eef2f6;
+      --bg: #eef3f5;
       --surface: #ffffff;
-      --surface-warm: #faf7f2;
-      --text: #132238;
-      --muted: #52647a;
-      --navy: #132238;
-      --navy-2: #1e3557;
-      --emerald: #0f766e;
-      --emerald-soft: #d1fae5;
-      --gold: #b45309;
-      --gold-soft: #fef3c7;
-      --crimson: #be123c;
-      --crimson-soft: #ffe4e6;
-      --border: #d8e1eb;
+      --surface-soft: #e6f2f0;
+      --text: #162a33;
+      --muted: #56707a;
+      --primary: #0f4c5c;
+      --primary-dark: #093540;
+      --mint: #168aad;
+      --mint-soft: #d8f3dc;
+      --mint-text: #1b4332;
+      --amber: #c87d20;
+      --amber-soft: #fef3c7;
+      --rose: #c92a2a;
+      --rose-soft: #ffe3e3;
+      --border: #cfe0e5;
       --radius: 16px;
-      --shadow: 0 6px 22px rgba(19, 34, 56, 0.07);
+      --shadow: 0 6px 20px rgba(15, 76, 92, 0.07);
     }
 
     * { box-sizing: border-box; }
@@ -33,60 +34,102 @@
     body {
       margin: 0;
       font-family: 'Cairo', 'Inter', sans-serif;
-      background: linear-gradient(180deg, #e7edf4 0%, var(--bg) 100%);
+      background: var(--bg);
       color: var(--text);
       line-height: 1.55;
-      padding-bottom: 86px;
     }
 
-    body.ltr {
-      font-family: 'Inter', 'Cairo', sans-serif;
+    body.ltr { font-family: 'Inter', 'Cairo', sans-serif; }
+    body.app-open { padding-bottom: 84px; }
+
+    /* واجهة البداية / الدخول */
+    .splash-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(155deg, #093540 0%, #0f4c5c 52%, #168aad 100%);
     }
+
+    .splash-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 18px 45px rgba(9, 53, 64, 0.28);
+    }
+
+    .splash-badge {
+      display: inline-block;
+      background: var(--surface-soft);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .splash-title {
+      margin: 0 0 6px;
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .splash-sub {
+      margin: 0 0 18px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* التطبيق الرئيسي بعد الدخول */
+    #mainApp { display: none; }
+    body.app-open #mainApp { display: block; }
+    body.app-open #splashScreen { display: none; }
 
     header {
-      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
       color: #fff;
-      padding: 12px 16px;
+      padding: 12px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       position: sticky;
       top: 0;
       z-index: 40;
-      border-bottom: 3px solid #d97706;
     }
 
-    .brand {
+    .brand-row {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       min-width: 0;
     }
 
-    .brand-mark {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #f59e0b, #d97706);
-      color: #132238;
-      display: grid;
-      place-items: center;
+    .logo-pill {
+      background: #fff;
+      color: var(--primary-dark);
       font-weight: 800;
-      font-size: 0.85rem;
+      font-size: 0.78rem;
+      padding: 6px 9px;
+      border-radius: 9px;
       flex-shrink: 0;
     }
 
-    .brand-title {
+    .header-name {
       margin: 0;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 800;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .header-selects {
+    .top-controls {
       display: flex;
       align-items: center;
       gap: 6px;
@@ -99,65 +142,46 @@
     }
 
     select, input, textarea {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 10px;
-      background: var(--surface);
-      color: var(--text);
       width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: #fff;
+      color: var(--text);
     }
 
     header select {
       width: auto;
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
-      border-color: rgba(255, 255, 255, 0.28);
       padding: 6px 8px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.3);
     }
 
-    header select option {
-      color: #132238;
-      background: #fff;
-    }
+    header select option { color: var(--text); background: #fff; }
 
     button {
       border: none;
-      border-radius: 10px;
-      padding: 9px 13px;
-      cursor: pointer;
+      border-radius: 11px;
+      padding: 9px 14px;
       font-weight: 700;
+      cursor: pointer;
     }
 
-    .btn-emerald { background: var(--emerald); color: #fff; }
-    .btn-navy { background: var(--navy); color: #fff; }
-    .btn-gold { background: #d97706; color: #fff; }
-    .btn-soft { background: #e2e8f0; color: var(--text); }
-    .btn-danger { background: var(--crimson); color: #fff; padding: 6px 10px; font-size: 0.78rem; }
+    .btn-main { background: var(--primary); color: #fff; width: 100%; padding: 11px 16px; font-size: 0.95rem; }
+    .btn-teal { background: var(--mint); color: #fff; }
+    .btn-dark { background: var(--primary-dark); color: #fff; }
+    .btn-light { background: var(--surface-soft); color: var(--primary-dark); }
+    .btn-del { background: var(--rose); color: #fff; padding: 6px 10px; font-size: 0.76rem; }
 
-    .container {
-      max-width: 1180px;
-      margin: 16px auto;
-      padding: 0 12px;
-    }
-
+    .wrap { max-width: 1160px; margin: 14px auto; padding: 0 12px; }
     .page { display: none; }
     .page.active { display: block; }
 
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 14px;
-      margin-bottom: 14px;
-    }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-bottom: 14px; }
 
     .card {
       background: var(--surface);
@@ -168,603 +192,464 @@
       margin-bottom: 14px;
     }
 
-    .card-warm {
-      background: var(--surface-warm);
-      border: 1px solid #e6dcc8;
-      border-radius: 12px;
-      padding: 12px;
-      margin-top: 10px;
-    }
-
     .card-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+      font-weight: 700;
+      color: var(--muted);
+      font-size: 0.86rem;
       margin-bottom: 8px;
-      font-weight: 700;
-      color: var(--muted);
-      font-size: 0.88rem;
     }
 
-    .kpi-num {
-      font-size: 1.32rem;
-      font-weight: 800;
-      color: var(--navy);
-    }
+    .big-num { font-size: 1.28rem; font-weight: 800; color: var(--primary-dark); }
+    .sub-txt { font-size: 0.78rem; color: var(--muted); margin-top: 3px; }
 
-    .kpi-sub {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
+    .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
+    .tag-ok { background: var(--mint-soft); color: var(--mint-text); }
+    .tag-warn { background: var(--amber-soft); color: var(--amber); }
+    .tag-bad { background: var(--rose-soft); color: var(--rose); }
+    .tag-info { background: var(--surface-soft); color: var(--primary); }
 
-    .pill {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-    }
+    .row-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; align-items: end; margin-bottom: 12px; }
+    .lbl { display: block; font-size: 0.76rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
 
-    .pill-ok { background: var(--emerald-soft); color: var(--emerald); }
-    .pill-warn { background: var(--gold-soft); color: var(--gold); }
-    .pill-bad { background: var(--crimson-soft); color: var(--crimson); }
-    .pill-navy { background: #dbeafe; color: var(--navy); }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 10px;
-      align-items: end;
-      margin-bottom: 12px;
-    }
-
-    .field-lbl {
-      display: block;
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    /* بطاقات الحسابات والبنود لتجنب تداخل الأعمدة على الهاتف */
-    .item-card {
+    .list-card {
+      background: #f8fbfc;
       border: 1px solid var(--border);
-      background: #f8fafc;
       border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 10px;
+      padding: 11px 12px;
+      margin-bottom: 9px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
       flex-wrap: wrap;
+      gap: 8px;
     }
 
-    .formula-box {
-      background: #132238;
-      color: #f8fafc;
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 0.85rem;
-      margin-bottom: 10px;
-      border-inline-start: 4px solid #f59e0b;
-    }
-
-    .insight-box {
-      border-inline-start: 4px solid var(--emerald);
-      background: #f8fafc;
+    .rule-card {
+      background: var(--surface-soft);
+      border-inline-start: 4px solid var(--primary);
       border-radius: 10px;
       padding: 10px 12px;
       margin-bottom: 9px;
+      font-size: 0.85rem;
     }
 
-    .insight-box.warn { border-inline-start-color: #d97706; }
-    .insight-box.bad { border-inline-start-color: var(--crimson); }
+    .bars { display: flex; align-items: flex-end; gap: 10px; height: 145px; padding-top: 16px; }
+    .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 4px; }
+    .bar { width: 100%; max-width: 40px; background: linear-gradient(180deg, var(--mint), var(--primary)); border-radius: 7px 7px 0 0; min-height: 6px; }
 
-    .bars {
-      display: flex;
-      align-items: flex-end;
-      gap: 10px;
-      height: 150px;
-      padding-top: 16px;
-    }
-
-    .bar-col {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-end;
-      height: 100%;
-      gap: 4px;
-    }
-
-    .bar {
-      width: 100%;
-      max-width: 42px;
-      background: linear-gradient(180deg, #0f766e, #132238);
-      border-radius: 8px 8px 0 0;
-      min-height: 6px;
-    }
-
-    .chat-box {
-      height: 290px;
+    .chat-area {
+      height: 280px;
       overflow-y: auto;
-      background: #f8fafc;
+      background: #f8fbfc;
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px;
+      padding: 11px;
       margin-bottom: 10px;
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
 
-    .msg {
-      max-width: 85%;
-      padding: 9px 12px;
-      border-radius: 12px;
-      font-size: 0.86rem;
-      white-space: pre-line;
-    }
-
-    .msg.user { align-self: flex-start; background: var(--navy); color: #fff; }
-    .msg.ai { align-self: flex-end; background: #fff; border: 1px solid var(--border); }
+    .bubble { max-width: 85%; padding: 9px 12px; border-radius: 12px; font-size: 0.86rem; white-space: pre-line; }
+    .bubble.user { align-self: flex-start; background: var(--primary); color: #fff; }
+    .bubble.ai { align-self: flex-end; background: #fff; border: 1px solid var(--border); }
 
     .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-    .chip { background: #eef2f6; color: var(--navy); padding: 5px 10px; border-radius: 999px; font-size: 0.76rem; }
+    .chip { background: var(--surface-soft); color: var(--primary-dark); padding: 5px 10px; border-radius: 999px; font-size: 0.76rem; }
 
-    .warn-banner {
-      background: #fffbeb;
-      border: 1px solid #fcd34d;
-      color: #92400e;
+    .sec-note {
+      background: var(--amber-soft);
+      border: 1px solid #f59e0b;
+      color: #78350f;
       border-radius: 10px;
       padding: 10px 12px;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       margin-top: 10px;
     }
 
-    /* شريط سفلي بـ 13 أيقونة واضحة ومنظمة */
-    .bottom-bar {
+    /* شريط سفلي بـ 13 أيقونة متقاربة ومريحة */
+    .dock-bar {
       position: fixed;
       bottom: 0;
       inset-inline: 0;
-      background: var(--navy);
-      border-top: 2px solid #d97706;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -4px 18px rgba(15, 76, 92, 0.08);
       display: flex;
       overflow-x: auto;
       scrollbar-width: none;
-      padding: 5px 6px;
-      gap: 4px;
+      padding: 5px 4px;
+      gap: 2px;
       z-index: 50;
     }
 
-    .bottom-bar::-webkit-scrollbar { display: none; }
+    .dock-bar::-webkit-scrollbar { display: none; }
 
-    .b-btn {
-      flex: 0 0 64px;
+    .dock-btn {
+      flex: 0 0 58px;
       background: transparent;
-      color: #cbd5e1;
-      padding: 5px 3px;
+      color: var(--muted);
+      padding: 5px 2px;
       border-radius: 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 2px;
-      font-size: 0.66rem;
+      font-size: 0.64rem;
       font-weight: 700;
     }
 
-    .b-btn svg {
-      width: 18px;
-      height: 18px;
+    .dock-btn svg {
+      width: 17px;
+      height: 17px;
       stroke: currentColor;
       fill: none;
       stroke-width: 2;
     }
 
-    .b-btn.active {
-      background: #d97706;
-      color: #132238;
+    .dock-btn.active {
+      background: var(--surface-soft);
+      color: var(--primary);
     }
 
     @media print {
-      header, .bottom-bar, .no-print { display: none !important; }
+      header, .dock-bar, .no-print { display: none !important; }
       body { background: #fff; padding-bottom: 0; }
       .page { display: block !important; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">
-      <div class="brand-mark">DZD</div>
-      <h1 id="topTitle" class="brand-title"></h1>
+  <!-- واجهة البداية / الدخول أولاً -->
+  <section id="splashScreen" class="splash-screen">
+    <div class="splash-card">
+      <div class="splash-badge">DZD · PWA</div>
+      <h1 class="splash-title" data-i18n="splashTitle"></h1>
+      <p class="splash-sub" data-i18n="splashSub"></p>
+
+      <div style="margin-bottom:12px;">
+        <label class="lbl" data-i18n="lblDefLang"></label>
+        <select id="splashLang">
+          <option value="ar">العربية (AR)</option>
+          <option value="fr">Français (FR)</option>
+          <option value="en">English (EN)</option>
+        </select>
+      </div>
+
+      <div style="margin-bottom:12px;">
+        <label class="lbl" data-i18n="lblDefCurr"></label>
+        <select id="splashCurr"></select>
+      </div>
+
+      <div style="margin-bottom:16px;">
+        <label class="lbl" data-i18n="lblCoName"></label>
+        <input type="text" id="splashCoName" data-i18n-placeholder="phCoName" />
+      </div>
+
+      <button type="button" class="btn-main" id="btnEnterApp" data-i18n="btnEnter"></button>
     </div>
-    <div class="header-selects">
-      <select id="langSelect" aria-label="Language">
-        <option value="ar">العربية</option>
-        <option value="fr">FR</option>
-        <option value="en">EN</option>
-      </select>
-      <select id="viewCurrSelect" aria-label="Currency"></select>
-    </div>
-  </header>
+  </section>
 
-  <div class="container">
-    <!-- 1. DASHBOARD -->
-    <section id="page-dashboard" class="page active">
-      <div class="grid-4">
-        <div class="card">
-          <div class="card-head"><span data-i18n="kTotalCash"></span><span class="pill pill-navy">DZD</span></div>
-          <div id="kpiTotal" class="kpi-num"></div>
-          <div id="kpiTotalSub" class="kpi-sub"></div>
-        </div>
-        <div class="card">
-          <div class="card-head"><span data-i18n="kReqCash"></span><span class="pill pill-warn" data-i18n="pReq"></span></div>
-          <div id="kpiReq" class="kpi-num"></div>
-          <div id="kpiReqSub" class="kpi-sub"></div>
-        </div>
-        <div class="card">
-          <div class="card-head"><span data-i18n="kExcess"></span><span class="pill pill-ok" data-i18n="pExcess"></span></div>
-          <div id="kpiExcess" class="kpi-num"></div>
-          <div id="kpiExcessSub" class="kpi-sub"></div>
-        </div>
-        <div class="card">
-          <div class="card-head"><span data-i18n="kShortage"></span><span class="pill pill-bad" data-i18n="pShort"></span></div>
-          <div id="kpiShort" class="kpi-num"></div>
-          <div id="kpiShortSub" class="kpi-sub"></div>
-        </div>
+  <!-- التطبيق الرئيسي -->
+  <div id="mainApp">
+    <header>
+      <div class="brand-row">
+        <div class="logo-pill">DZD</div>
+        <h2 id="headerTitle" class="header-name"></h2>
       </div>
+      <div class="top-controls">
+        <select id="langSelect" aria-label="Language">
+          <option value="ar">العربية</option>
+          <option value="fr">FR</option>
+          <option value="en">EN</option>
+        </select>
+        <select id="viewCurrSelect" aria-label="Currency"></select>
+        <button type="button" class="btn-light" style="padding:5px 8px; font-size:0.74rem;" id="btnBackSplash" data-i18n="btnSplash"></button>
+      </div>
+    </header>
 
-      <div class="grid-2">
+    <div class="wrap">
+      <!-- 1. DASHBOARD -->
+      <section id="page-dashboard" class="page active">
+        <div class="grid-4">
+          <div class="card">
+            <div class="card-head"><span data-i18n="kTotal"></span><span class="tag tag-info">DZD</span></div>
+            <div id="kTotalVal" class="big-num"></div>
+            <div id="kTotalSub" class="sub-txt"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><span data-i18n="kReq"></span><span class="tag tag-warn" data-i18n="tReq"></span></div>
+            <div id="kReqVal" class="big-num"></div>
+            <div id="kReqSub" class="sub-txt"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><span data-i18n="kExc"></span><span class="tag tag-ok" data-i18n="tExc"></span></div>
+            <div id="kExcVal" class="big-num"></div>
+            <div id="kExcSub" class="sub-txt"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><span data-i18n="kSh"></span><span class="tag tag-bad" data-i18n="tSh"></span></div>
+            <div id="kShVal" class="big-num"></div>
+            <div id="kShSub" class="sub-txt"></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><span data-i18n="currDist"></span></div>
+            <div id="currDistList"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><span data-i18n="monthTrend"></span></div>
+            <div id="monthBars" class="bars"></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><span data-i18n="aiSum"></span></div>
+            <div id="dashSummary" style="white-space:pre-line; font-size:0.86rem;"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><span data-i18n="alertsH"></span></div>
+            <div id="dashAlerts"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. ACCOUNTS -->
+      <section id="page-accounts" class="page">
         <div class="card">
-          <div class="card-head"><span data-i18n="currDist"></span></div>
-          <div id="currDistBox"></div>
+          <div class="card-head"><span data-i18n="addAccH"></span></div>
+          <div class="row-grid">
+            <div><label class="lbl" data-i18n="lblAcc"></label><input type="text" id="accName" data-i18n-placeholder="phAcc" /></div>
+            <div><label class="lbl" data-i18n="lblAmt"></label><input type="number" step="0.01" id="accAmt" placeholder="0.00" /></div>
+            <div><label class="lbl" data-i18n="lblCurr"></label><select id="accCurr"></select></div>
+            <div><button type="button" class="btn-teal" style="width:100%;" id="btnAddAcc" data-i18n="btnAdd"></button></div>
+          </div>
+          <div id="accCards"></div>
         </div>
+      </section>
+
+      <!-- 3. OBLIGATIONS -->
+      <section id="page-obligations" class="page">
         <div class="card">
-          <div class="card-head"><span data-i18n="monthTrend"></span></div>
-          <div id="monthChart" class="bars"></div>
+          <div class="card-head"><span data-i18n="oblH"></span></div>
+          <div class="row-grid">
+            <div><label class="lbl" data-i18n="lblUpc"></label><input type="number" step="0.01" id="oblUpc" /></div>
+            <div><label class="lbl" data-i18n="lblRes"></label><input type="number" step="0.01" id="oblRes" /></div>
+            <div><label class="lbl" data-i18n="lblPCash"></label><input type="number" step="0.01" id="oblPCash" /></div>
+            <div><label class="lbl" data-i18n="lblPExp"></label><input type="number" step="0.01" id="oblPExp" /></div>
+          </div>
+          <button type="button" class="btn-dark" id="btnSaveObl" data-i18n="btnSave"></button>
+          <div id="oblInfo" class="rule-card" style="margin-top:10px;"></div>
         </div>
-      </div>
+      </section>
 
-      <div class="grid-2">
+      <!-- 4. CURRENCIES -->
+      <section id="page-currencies" class="page">
         <div class="card">
-          <div class="card-head"><span data-i18n="aiSummary"></span></div>
-          <div id="dashSummaryText" style="white-space:pre-line; font-size:0.88rem;"></div>
+          <div class="card-head"><span data-i18n="fxH"></span></div>
+          <div class="row-grid">
+            <div><label class="lbl" data-i18n="lblCurr"></label><select id="fxSel"></select></div>
+            <div><label class="lbl" data-i18n="lblRate"></label><input type="number" step="0.0001" id="fxRate" /></div>
+            <div><label class="lbl" data-i18n="lblDate"></label><input type="date" id="fxDate" /></div>
+            <div><button type="button" class="btn-teal" style="width:100%;" id="btnSaveFx" data-i18n="btnSaveRate"></button></div>
+            <div><button type="button" class="btn-light" style="width:100%;" id="btnLiveFx" data-i18n="btnLiveFx"></button></div>
+          </div>
+          <div id="fxMsg" class="sub-txt"></div>
+          <div id="fxList" style="margin-top:10px;"></div>
         </div>
+
         <div class="card">
-          <div class="card-head"><span data-i18n="alertsTitle"></span></div>
-          <div id="dashAlertsBox"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. ACCOUNTS -->
-    <section id="page-accounts" class="page">
-      <div class="card">
-        <div class="card-head"><span data-i18n="addAccTitle"></span></div>
-        <div class="form-grid">
-          <div>
-            <label class="field-lbl" data-i18n="lblAccName"></label>
-            <input type="text" id="accName" data-i18n-placeholder="phAccName" />
-          </div>
-          <div>
-            <label class="field-lbl" data-i18n="lblOrigAmt"></label>
-            <input type="number" step="0.01" id="accAmt" data-i18n-placeholder="phAmt" />
-          </div>
-          <div>
-            <label class="field-lbl" data-i18n="lblCurr"></label>
-            <select id="accCurr"></select>
-          </div>
-          <div>
-            <button class="btn-emerald" style="width:100%;" id="btnAddAcc" data-i18n="btnAdd"></button>
+          <div class="card-head"><span data-i18n="addCurrH"></span></div>
+          <div class="row-grid">
+            <input type="text" id="nCode" maxlength="5" placeholder="QAR" />
+            <input type="text" id="nName" data-i18n-placeholder="phCurrName" />
+            <input type="text" id="nSym" maxlength="6" placeholder="ر.ق" />
+            <input type="number" step="0.0001" id="nRate" data-i18n-placeholder="phRate" />
+            <button type="button" class="btn-dark" id="btnAddCurr" data-i18n="btnAdd"></button>
           </div>
         </div>
-        <div id="accountsList"></div>
-      </div>
-    </section>
+      </section>
 
-    <!-- 3. OBLIGATIONS -->
-    <section id="page-obligations" class="page">
-      <div class="card">
-        <div class="card-head"><span data-i18n="oblTitle"></span></div>
-        <div class="form-grid">
-          <div>
-            <label class="field-lbl" data-i18n="lblUpcomingExp"></label>
-            <input type="number" step="0.01" id="oblUpcoming" />
-          </div>
-          <div>
-            <label class="field-lbl" data-i18n="lblReserveAmt"></label>
-            <input type="number" step="0.01" id="oblReserve" />
-          </div>
-          <div>
-            <label class="field-lbl" data-i18n="lblPrevCash"></label>
-            <input type="number" step="0.01" id="oblPrevCash" />
-          </div>
-          <div>
-            <label class="field-lbl" data-i18n="lblPrevExp"></label>
-            <input type="number" step="0.01" id="oblPrevExp" />
-          </div>
-        </div>
-        <button class="btn-navy" id="btnSaveObl" data-i18n="btnSave"></button>
-        <div id="oblSummaryBox" class="card-warm"></div>
-      </div>
-    </section>
-
-    <!-- 4. CURRENCIES -->
-    <section id="page-currencies" class="page">
-      <div class="card">
-        <div class="card-head"><span data-i18n="fxTitle"></span></div>
-        <div class="form-grid">
-          <div>
-            <label class="field-lbl" data-i18n="lblCurr"></label>
-            <select id="fxCurrSel"></select>
-          </div>
-          <div>
-            <label class="field-lbl" data-i18n="lblRateDzd"></label>
-            <input type="number" step="0.0001" id="fxRateVal" />
-          </div>
-          <div>
-            <label class="field-lbl" data-i18n="lblDate"></label>
-            <input type="date" id="fxDateVal" />
-          </div>
-          <div>
-            <button class="btn-emerald" style="width:100%;" id="btnSaveFx" data-i18n="btnSaveRate"></button>
-          </div>
-          <div>
-            <button class="btn-soft" style="width:100%;" id="btnLiveFx" data-i18n="btnLiveFx"></button>
-          </div>
-        </div>
-        <div id="fxStatus" class="kpi-sub"></div>
-        <div id="fxCardsList" style="margin-top:10px;"></div>
-      </div>
-
-      <div class="card">
-        <div class="card-head"><span data-i18n="addCurrTitle"></span></div>
-        <div class="form-grid">
-          <input type="text" id="newCurrCode" maxlength="5" placeholder="QAR" />
-          <input type="text" id="newCurrName" data-i18n-placeholder="phCurrName" />
-          <input type="text" id="newCurrSym" maxlength="6" placeholder="ر.ق" />
-          <input type="number" step="0.0001" id="newCurrRate" data-i18n-placeholder="phRate" />
-          <button class="btn-navy" id="btnAddCurr" data-i18n="btnAdd"></button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. CALCULATOR -->
-    <section id="page-calculator" class="page">
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-head"><span data-i18n="calcTitle"></span></div>
-          <div class="form-grid">
-            <div>
-              <label class="field-lbl" data-i18n="kTotalCash"></label>
-              <input type="number" id="cCash" />
+      <!-- 5. CALCULATOR -->
+      <section id="page-calculator" class="page">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><span data-i18n="calcH"></span></div>
+            <div class="row-grid">
+              <div><label class="lbl" data-i18n="kTotal"></label><input type="number" id="cCash" /></div>
+              <div><label class="lbl" data-i18n="lblUpc"></label><input type="number" id="cExp" /></div>
+              <div><label class="lbl" data-i18n="lblRes"></label><input type="number" id="cRes" /></div>
+              <div><label class="lbl" data-i18n="lblYield"></label><input type="number" step="0.1" id="cYld" value="4.5" /></div>
             </div>
-            <div>
-              <label class="field-lbl" data-i18n="lblUpcomingExp"></label>
-              <input type="number" id="cExp" />
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn-teal" id="btnCalcRun" data-i18n="btnCalc"></button>
+              <button type="button" class="btn-light" id="btnCalcSync" data-i18n="btnSync"></button>
             </div>
-            <div>
-              <label class="field-lbl" data-i18n="lblReserveAmt"></label>
-              <input type="number" id="cRes" />
+            <div id="cOut" class="rule-card" style="margin-top:10px;"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><span data-i18n="convH"></span></div>
+            <div class="row-grid">
+              <div><label class="lbl" data-i18n="lblAmt"></label><input type="number" step="0.01" id="cvAmt" value="1000" /></div>
+              <div><label class="lbl" data-i18n="lblFrom"></label><select id="cvFrom"></select></div>
+              <div><label class="lbl" data-i18n="lblTo"></label><select id="cvTo"></select></div>
             </div>
+            <div id="cvOut" class="rule-card"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. RULES & LAW DEDUCTION -->
+      <section id="page-rules" class="page">
+        <div class="card">
+          <div class="card-head"><span data-i18n="rulesH"></span></div>
+          <p class="sub-txt" data-i18n="rulesSub"></p>
+          <div id="formulasList"></div>
+          <div id="deductionOut" class="rule-card"></div>
+          <div class="row-grid" style="margin-top:10px;">
+            <div><label class="lbl" data-i18n="lblFactor"></label><input type="number" step="0.05" id="rFactor" value="1.15" /></div>
+            <div><button type="button" class="btn-dark" style="width:100%;" id="btnDeduce" data-i18n="btnDeduce"></button></div>
+          </div>
+          <div id="customLawOut" class="sub-txt"></div>
+        </div>
+      </section>
+
+      <!-- 7. INSIGHTS -->
+      <section id="page-insights" class="page">
+        <div class="card">
+          <div class="card-head"><span data-i18n="insH"></span></div>
+          <div id="insList"></div>
+        </div>
+      </section>
+
+      <!-- 8. ASSISTANT -->
+      <section id="page-assistant" class="page">
+        <div class="card">
+          <div class="card-head">
+            <span data-i18n="aiH"></span>
+            <button type="button" class="btn-light" id="btnClearChat" data-i18n="btnClear"></button>
+          </div>
+          <div class="chips" id="qChips"></div>
+          <div id="chatBox" class="chat-area"></div>
+          <div style="display:flex; gap:8px;">
+            <input type="text" id="chatInp" data-i18n-placeholder="phChat" />
+            <button type="button" class="btn-teal" id="btnSendChat" data-i18n="btnSend"></button>
+          </div>
+          <div class="sec-note" data-i18n="secNote"></div>
+        </div>
+      </section>
+
+      <!-- 9. REPORTS -->
+      <section id="page-reports" class="page">
+        <div class="card">
+          <div class="card-head"><span data-i18n="repH"></span></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+            <button type="button" class="btn-teal" id="btnCsv" data-i18n="btnCsv"></button>
+            <button type="button" class="btn-dark" id="btnPdf" data-i18n="btnPdf"></button>
+          </div>
+          <div id="repBox" class="rule-card"></div>
+        </div>
+      </section>
+
+      <!-- 10. FORECAST -->
+      <section id="page-forecast" class="page">
+        <div class="card">
+          <div class="card-head"><span data-i18n="fcH"></span></div>
+          <div class="row-grid">
+            <div><label class="lbl" data-i18n="lblRG"></label><input type="number" step="1" id="fcR" value="5" /></div>
+            <div><label class="lbl" data-i18n="lblEG"></label><input type="number" step="1" id="fcE" value="2" /></div>
+            <div><button type="button" class="btn-teal" style="width:100%;" id="btnFcRun" data-i18n="btnCalc"></button></div>
+          </div>
+          <div id="fcBox"></div>
+        </div>
+      </section>
+
+      <!-- 11. EXPENSES -->
+      <section id="page-expenses" class="page">
+        <div class="card">
+          <div class="card-head"><span data-i18n="expH"></span></div>
+          <div class="row-grid">
+            <div><label class="lbl" data-i18n="lblEItem"></label><input type="text" id="eName" data-i18n-placeholder="phEItem" /></div>
+            <div><label class="lbl" data-i18n="lblECurr"></label><input type="number" step="0.01" id="eCurr" /></div>
+            <div><label class="lbl" data-i18n="lblEPrev"></label><input type="number" step="0.01" id="ePrev" /></div>
+            <div><button type="button" class="btn-teal" style="width:100%;" id="btnAddExp" data-i18n="btnAdd"></button></div>
+          </div>
+          <div id="expList"></div>
+        </div>
+      </section>
+
+      <!-- 12. RESERVE -->
+      <section id="page-reserve" class="page">
+        <div class="card">
+          <div class="card-head"><span data-i18n="resH"></span></div>
+          <div class="row-grid">
+            <div><label class="lbl" data-i18n="lblTPct"></label><input type="number" step="1" id="resPct" value="30" /></div>
+            <div><button type="button" class="btn-dark" style="width:100%;" id="btnResRun" data-i18n="btnCalc"></button></div>
+          </div>
+          <div id="resBox" class="rule-card"></div>
+        </div>
+      </section>
+
+      <!-- 13. SETTINGS -->
+      <section id="page-settings" class="page">
+        <div class="card">
+          <div class="card-head"><span data-i18n="setH"></span></div>
+          <div class="row-grid">
+            <div><label class="lbl" data-i18n="lblCoName"></label><input type="text" id="setCo" /></div>
             <div>
-              <label class="field-lbl" data-i18n="lblYield"></label>
-              <input type="number" step="0.1" id="cYield" value="4.5" />
+              <label class="lbl" data-i18n="lblDefLang"></label>
+              <select id="setLang">
+                <option value="ar">العربية</option>
+                <option value="fr">Français</option>
+                <option value="en">English</option>
+              </select>
             </div>
+            <div><label class="lbl" data-i18n="lblDefCurr"></label><select id="setCurr"></select></div>
+            <div><label class="lbl" data-i18n="lblProxy"></label><input type="url" id="setProxy" placeholder="/api/gemini-chat" /></div>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn-emerald" id="btnCalcNow" data-i18n="btnCalc"></button>
-            <button class="btn-soft" id="btnCalcSync" data-i18n="btnSyncData"></button>
+            <button type="button" class="btn-teal" id="btnSaveSet" data-i18n="btnSave"></button>
+            <button type="button" class="btn-del" style="padding:9px 14px;" id="btnReset" data-i18n="btnReset"></button>
           </div>
-          <div id="calcOutput" class="card-warm"></div>
+          <div class="sec-note" data-i18n="secNote"></div>
         </div>
+      </section>
+    </div>
 
-        <div class="card">
-          <div class="card-head"><span data-i18n="convTitle"></span></div>
-          <div class="form-grid">
-            <div>
-              <label class="field-lbl" data-i18n="lblOrigAmt"></label>
-              <input type="number" step="0.01" id="cvAmt" value="1000" />
-            </div>
-            <div>
-              <label class="field-lbl" data-i18n="lblFrom"></label>
-              <select id="cvFrom"></select>
-            </div>
-            <div>
-              <label class="field-lbl" data-i18n="lblTo"></label>
-              <select id="cvTo"></select>
-            </div>
-          </div>
-          <div id="cvOutput" class="card-warm"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. RULES & LAW DEDUCTION -->
-    <section id="page-rules" class="page">
-      <div class="card">
-        <div class="card-head"><span data-i18n="rulesTitle"></span></div>
-        <p class="kpi-sub" data-i18n="rulesDesc"></p>
-        <div id="formulasBox"></div>
-        <div id="deducedRulesBox" class="card-warm"></div>
-
-        <div class="card-warm">
-          <div class="field-lbl" data-i18n="customRuleLbl"></div>
-          <div class="form-grid">
-            <div>
-              <label class="field-lbl" data-i18n="lblSafetyFactor"></label>
-              <input type="number" step="0.05" id="ruleSafetyFactor" value="1.15" />
-            </div>
-            <div>
-              <button class="btn-gold" style="width:100%;" id="btnDeduceRule" data-i18n="btnDeduce"></button>
-            </div>
-          </div>
-          <div id="customRuleResult" class="kpi-sub"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. INSIGHTS -->
-    <section id="page-insights" class="page">
-      <div class="card">
-        <div class="card-head"><span data-i18n="insightsTitle"></span></div>
-        <div id="insightsBox"></div>
-      </div>
-    </section>
-
-    <!-- 8. AI ASSISTANT -->
-    <section id="page-assistant" class="page">
-      <div class="card">
-        <div class="card-head">
-          <span data-i18n="aiTitle"></span>
-          <button class="btn-soft" id="btnClearChat" data-i18n="btnClear"></button>
-        </div>
-        <div class="chips" id="qChips"></div>
-        <div id="chatBox" class="chat-box"></div>
-        <div style="display:flex; gap:8px;">
-          <input type="text" id="chatInput" data-i18n-placeholder="phChat" />
-          <button class="btn-emerald" id="btnSendChat" data-i18n="btnSend"></button>
-        </div>
-        <div class="warn-banner" data-i18n="secNotice"></div>
-      </div>
-    </section>
-
-    <!-- 9. REPORTS -->
-    <section id="page-reports" class="page">
-      <div class="card">
-        <div class="card-head"><span data-i18n="repTitle"></span></div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
-          <button class="btn-emerald" id="btnCsv" data-i18n="btnCsv"></button>
-          <button class="btn-navy" id="btnPdf" data-i18n="btnPdf"></button>
-        </div>
-        <div id="repSummaryBox" class="card-warm"></div>
-      </div>
-    </section>
-
-    <!-- 10. FORECAST -->
-    <section id="page-forecast" class="page">
-      <div class="card">
-        <div class="card-head"><span data-i18n="fcTitle"></span></div>
-        <div class="form-grid">
-          <div>
-            <label class="field-lbl" data-i18n="lblRevGrowth"></label>
-            <input type="number" step="1" id="fcRev" value="5" />
-          </div>
-          <div>
-            <label class="field-lbl" data-i18n="lblExpGrowth"></label>
-            <input type="number" step="1" id="fcExp" value="2" />
-          </div>
-          <div>
-            <button class="btn-emerald" style="width:100%;" id="btnRunFc" data-i18n="btnCalc"></button>
-          </div>
-        </div>
-        <div id="fcList"></div>
-      </div>
-    </section>
-
-    <!-- 11. EXPENSES -->
-    <section id="page-expenses" class="page">
-      <div class="card">
-        <div class="card-head"><span data-i18n="expTitle"></span></div>
-        <div class="form-grid">
-          <div>
-            <label class="field-lbl" data-i18n="lblExpItem"></label>
-            <input type="text" id="expItemName" data-i18n-placeholder="phExpItem" />
-          </div>
-          <div>
-            <label class="field-lbl" data-i18n="lblCurrAmt"></label>
-            <input type="number" step="0.01" id="expCurrVal" />
-          </div>
-          <div>
-            <label class="field-lbl" data-i18n="lblPrevAmt"></label>
-            <input type="number" step="0.01" id="expPrevVal" />
-          </div>
-          <div>
-            <button class="btn-emerald" style="width:100%;" id="btnAddExpItem" data-i18n="btnAdd"></button>
-          </div>
-        </div>
-        <div id="expItemsList"></div>
-      </div>
-    </section>
-
-    <!-- 12. RESERVE -->
-    <section id="page-reserve" class="page">
-      <div class="card">
-        <div class="card-head"><span data-i18n="resTitle"></span></div>
-        <div class="form-grid">
-          <div>
-            <label class="field-lbl" data-i18n="lblTargetPct"></label>
-            <input type="number" step="1" id="resTargetPct" value="30" />
-          </div>
-          <div>
-            <button class="btn-gold" style="width:100%;" id="btnCalcRes" data-i18n="btnCalc"></button>
-          </div>
-        </div>
-        <div id="resOutputBox" class="card-warm"></div>
-      </div>
-    </section>
-
-    <!-- 13. SETTINGS -->
-    <section id="page-settings" class="page">
-      <div class="card">
-        <div class="card-head"><span data-i18n="setTitle"></span></div>
-        <div class="form-grid">
-          <div>
-            <label class="field-lbl" data-i18n="lblCoName"></label>
-            <input type="text" id="setCo" />
-          </div>
-          <div>
-            <label class="field-lbl" data-i18n="lblDefLang"></label>
-            <select id="setLang">
-              <option value="ar">العربية</option>
-              <option value="fr">Français</option>
-              <option value="en">English</option>
-            </select>
-          </div>
-          <div>
-            <label class="field-lbl" data-i18n="lblDefCurr"></label>
-            <select id="setCurr"></select>
-          </div>
-          <div>
-            <label class="field-lbl" data-i18n="lblProxy"></label>
-            <input type="url" id="setProxy" placeholder="/api/gemini-chat" />
-          </div>
-        </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn-emerald" id="btnSaveSet" data-i18n="btnSave"></button>
-          <button class="btn-danger" id="btnReset" data-i18n="btnReset"></button>
-        </div>
-        <div class="warn-banner" data-i18n="secNotice"></div>
-      </div>
-    </section>
+    <!-- 13 BOTTOM ICONS -->
+    <nav class="dock-bar no-print">
+      <button type="button" class="dock-btn active" data-tab="dashboard"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></svg><span data-i18n="b1"></span></button>
+      <button type="button" class="dock-btn" data-tab="accounts"><svg viewBox="0 0 24 24"><path d="M3 10h18M5 10v8M12 10v8M19 10v8M2 18h20M12 3l10 5H2z"/></svg><span data-i18n="b2"></span></button>
+      <button type="button" class="dock-btn" data-tab="obligations"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg><span data-i18n="b3"></span></button>
+      <button type="button" class="dock-btn" data-tab="currencies"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg><span data-i18n="b4"></span></button>
+      <button type="button" class="dock-btn" data-tab="calculator"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h2M14 11h2M8 16h2M14 16h2"/></svg><span data-i18n="b5"></span></button>
+      <button type="button" class="dock-btn" data-tab="rules"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span data-i18n="b6"></span></button>
+      <button type="button" class="dock-btn" data-tab="insights"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.3 1 2.3h6c0-1 .3-1.7 1-2.3A7 7 0 0 0 12 2z"/></svg><span data-i18n="b7"></span></button>
+      <button type="button" class="dock-btn" data-tab="assistant"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="3"/><path d="M12 2v6M8 14h8"/></svg><span data-i18n="b8"></span></button>
+      <button type="button" class="dock-btn" data-tab="reports"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg><span data-i18n="b9"></span></button>
+      <button type="button" class="dock-btn" data-tab="forecast"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 3 5-6"/></svg><span data-i18n="b10"></span></button>
+      <button type="button" class="dock-btn" data-tab="expenses"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span data-i18n="b11"></span></button>
+      <button type="button" class="dock-btn" data-tab="reserve"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span data-i18n="b12"></span></button>
+      <button type="button" class="dock-btn" data-tab="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.09a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span data-i18n="b13"></span></button>
+    </nav>
   </div>
 
-  <!-- 13 BOTTOM ICONS -->
-  <nav class="bottom-bar no-print">
-    <button class="b-btn active" data-tab="dashboard"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></svg><span data-i18n="b1"></span></button>
-    <button class="b-btn" data-tab="accounts"><svg viewBox="0 0 24 24"><path d="M3 10h18M5 10v8M12 10v8M19 10v8M2 18h20M12 3l10 5H2z"/></svg><span data-i18n="b2"></span></button>
-    <button class="b-btn" data-tab="obligations"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg><span data-i18n="b3"></span></button>
-    <button class="b-btn" data-tab="currencies"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg><span data-i18n="b4"></span></button>
-    <button class="b-btn" data-tab="calculator"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h2M14 11h2M8 16h2M14 16h2"/></svg><span data-i18n="b5"></span></button>
-    <button class="b-btn" data-tab="rules"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span data-i18n="b6"></span></button>
-    <button class="b-btn" data-tab="insights"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.3 1 2.3h6c0-1 .3-1.7 1-2.3A7 7 0 0 0 12 2z"/></svg><span data-i18n="b7"></span></button>
-    <button class="b-btn" data-tab="assistant"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="3"/><path d="M12 2v6M8 14h8"/></svg><span data-i18n="b8"></span></button>
-    <button class="b-btn" data-tab="reports"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg><span data-i18n="b9"></span></button>
-    <button class="b-btn" data-tab="forecast"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 3 5-6"/></svg><span data-i18n="b10"></span></button>
-    <button class="b-btn" data-tab="expenses"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span data-i18n="b11"></span></button>
-    <button class="b-btn" data-tab="reserve"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span data-i18n="b12"></span></button>
-    <button class="b-btn" data-tab="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.09a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span data-i18n="b13"></span></button>
-  </nav>
-
   <script>
-    const KEY = 'sec_sys_v3';
+    const STORE_KEY = 'sec_sys_v4';
 
-    const CURRENCIES = {
+    function cloneObj(o) {
+      return JSON.parse(JSON.stringify(o));
+    }
+
+    const CURR_BASE = {
       DZD: { code: 'DZD', name: { ar: 'دينار جزائري', fr: 'Dinar algérien', en: 'Algerian Dinar' }, sym: 'د.ج', rate: 1, src: 'system', date: '2026-12-14' },
       EUR: { code: 'EUR', name: { ar: 'يورو', fr: 'Euro', en: 'Euro' }, sym: '€', rate: 145.5, src: 'manual', date: '2026-12-14' },
       USD: { code: 'USD', name: { ar: 'دولار أمريكي', fr: 'Dollar US', en: 'US Dollar' }, sym: '$', rate: 134.2, src: 'manual', date: '2026-12-14' },
@@ -777,134 +662,145 @@
       MAD: { code: 'MAD', name: { ar: 'درهم مغربي', fr: 'Dirham marocain', en: 'Moroccan Dirham' }, sym: 'د.م', rate: 13.4, src: 'manual', date: '2026-12-14' }
     };
 
-    const DICT = {
+    const LANGS = {
       ar: {
-        appName: 'نظام الكشف الذكي عن السيولة الفائضة',
+        splashTitle: 'نظام الكشف الذكي عن السيولة الفائضة',
+        splashSub: 'واجهة البداية — اختر اللغة والعملة واسم الشركة ثم ادخل إلى التطبيق',
+        phCoName: 'مثال: مؤسسة النجاح المالية',
+        btnEnter: 'دخول إلى التطبيق',
+        btnSplash: 'البداية',
+        appDef: 'نظام الكشف الذكي عن السيولة الفائضة',
         b1: 'الرئيسية', b2: 'الحسابات', b3: 'الالتزامات', b4: 'العملات', b5: 'الحاسبة',
         b6: 'القوانين', b7: 'الرؤى', b8: 'المساعد', b9: 'التقارير', b10: 'التوقعات',
         b11: 'المصروفات', b12: 'الاحتياطي', b13: 'الإعدادات',
-        kTotalCash: 'إجمالي السيولة (DZD)', kReqCash: 'السيولة المطلوبة (DZD)',
-        kExcess: 'السيولة الفائضة (DZD)', kShortage: 'عجز السيولة (DZD)',
-        pReq: 'مطلوب', pExcess: 'فائض', pShort: 'عجز',
+        kTotal: 'إجمالي السيولة (DZD)', kReq: 'السيولة المطلوبة (DZD)',
+        kExc: 'السيولة الفائضة (DZD)', kSh: 'عجز السيولة (DZD)',
+        tReq: 'مطلوب', tExc: 'فائض', tSh: 'عجز',
         currDist: 'توزيع السيولة بالعملات (محوّلة إلى DZD)', monthTrend: 'الاتجاه الشهري (مليون DZD)',
-        aiSummary: 'ملخص الأداء المالي (من البيانات الفعلية)', alertsTitle: 'التنبيهات المالية',
-        addAccTitle: 'إضافة حساب بنكي / نقدي', lblAccName: 'اسم الحساب', phAccName: 'مثال: حساب BADR',
-        lblOrigAmt: 'المبلغ الأصلي', phAmt: '0.00', lblCurr: 'العملة', btnAdd: 'إضافة',
-        oblTitle: 'الالتزامات القادمة والاحتياطي (DZD)', lblUpcomingExp: 'التزامات ومصروفات قادمة (DZD)',
-        lblReserveAmt: 'الاحتياطي المطلوب (DZD)', lblPrevCash: 'سيولة الشهر الماضي (DZD)',
-        lblPrevExp: 'مصروفات الشهر الماضي (DZD)', btnSave: 'حفظ',
-        fxTitle: 'أسعار الصرف مقابل DZD', lblRateDzd: 'سعر 1 وحدة بـ DZD', lblDate: 'تاريخ التحديث',
-        btnSaveRate: 'حفظ يدوي', btnLiveFx: 'API مباشر', phCurrName: 'اسم العملة', phRate: 'سعر التحويل',
-        addCurrTitle: 'إضافة عملة جديدة', calcTitle: 'حاسبة الفائض والعائد', lblYield: 'عائد سنوي (%)',
-        btnCalc: 'احسب', btnSyncData: 'بيانات الشركة', convTitle: 'محول العملات', lblFrom: 'من', lblTo: 'إلى',
-        rulesTitle: 'تحليل واستنتاج قوانين الحساب المالي',
-        rulesDesc: 'عرض القوانين الحسابية المعتمدة واستنتاج النسب والحدود تلقائياً من أرقامك الفعلية.',
-        customRuleLbl: 'استنتاج قانون حد الأمان المالي المخصص', lblSafetyFactor: 'معامل الأمان (مثال: 1.15)',
-        btnDeduce: 'استنتج القانون', insightsTitle: 'الرؤى المالية الذكية', aiTitle: 'المساعد المالي AI',
-        btnClear: 'مسح', phChat: 'اسأل عن السيولة، الفائض، المصروفات...', btnSend: 'إرسال',
-        secNotice: 'تنبيه أمني: لا تضع مفاتيح API في الكود الأمامي أو GitHub العام. GitHub Pages استضافة ثابتة ولا تحمي الأسرار؛ استخدم وسيطاً خلفياً بمتغيرات البيئة لـ Gemini أو الوضع التجريبي المعتمد على بياناتك الفعلية.',
-        repTitle: 'التقارير (PDF / CSV)', btnCsv: 'تصدير CSV', btnPdf: 'تصدير / طباعة PDF',
-        fcTitle: 'توقعات 6 أشهر', lblRevGrowth: 'نمو الإيرادات (%)', lblExpGrowth: 'نمو المصروفات (%)',
-        expTitle: 'تحليل تغير المصروفات', lblExpItem: 'بند المصروف', phExpItem: 'مثال: النقل أو الطاقة',
-        lblCurrAmt: 'الشهر الحالي (DZD)', lblPrevAmt: 'الشهر السابق (DZD)',
-        resTitle: 'حاسبة وكفاية الاحتياطي', lblTargetPct: 'نسبة الاحتياطي المستهدفة (%)',
-        setTitle: 'إعدادات النظام', lblCoName: 'اسم الشركة', lblDefLang: 'اللغة',
+        aiSum: 'ملخص الأداء المالي (من البيانات الفعلية)', alertsH: 'التنبيهات المالية',
+        addAccH: 'إضافة حساب بنكي / نقدي', lblAcc: 'اسم الحساب', phAcc: 'مثال: حساب BADR',
+        lblAmt: 'المبلغ الأصلي', lblCurr: 'العملة', btnAdd: 'إضافة',
+        oblH: 'الالتزامات والاحتياطي (DZD)', lblUpc: 'التزامات قادمة (DZD)',
+        lblRes: 'الاحتياطي المطلوب (DZD)', lblPCash: 'سيولة الشهر الماضي (DZD)',
+        lblPExp: 'مصروفات الشهر الماضي (DZD)', btnSave: 'حفظ',
+        fxH: 'أسعار الصرف مقابل DZD', lblRate: 'سعر 1 وحدة بـ DZD', lblDate: 'تاريخ التحديث',
+        btnSaveRate: 'حفظ يدوي', btnLiveFx: 'API مباشر', phCurrName: 'اسم العملة', phRate: 'السعر',
+        addCurrH: 'إضافة عملة جديدة', calcH: 'حاسبة الفائض والعائد', lblYield: 'عائد سنوي (%)',
+        btnCalc: 'احسب', btnSync: 'بيانات الشركة', convH: 'محول العملات', lblFrom: 'من', lblTo: 'إلى',
+        rulesH: 'تحليل واستنتاج قوانين الحساب المالي',
+        rulesSub: 'عرض الصيغ المحاسبية واستنتاج القوانين والنسب تلقائياً من بياناتك.',
+        lblFactor: 'معامل الأمان (مثال: 1.15)', btnDeduce: 'استنتج القانون',
+        insH: 'الرؤى المالية الذكية', aiH: 'المساعد المالي AI', btnClear: 'مسح',
+        phChat: 'اسأل عن السيولة، الفائض، المصروفات...', btnSend: 'إرسال',
+        secNote: 'تنبيه أمني: لا تضع مفاتيح API في الكود الأمامي أو GitHub العام. GitHub Pages استضافة ثابتة ولا تخزن أسرار API بأمان؛ استخدم وسيطاً خلفياً بمتغيرات البيئة لـ Gemini أو الوضع التجريبي المعتمد على بياناتك الفعلية.',
+        repH: 'التقارير (PDF / CSV)', btnCsv: 'تصدير CSV', btnPdf: 'تصدير / طباعة PDF',
+        fcH: 'توقعات 6 أشهر', lblRG: 'نمو الإيرادات (%)', lblEG: 'نمو المصروفات (%)',
+        expH: 'تحليل تغير المصروفات', lblEItem: 'بند المصروف', phEItem: 'مثال: النقل',
+        lblECurr: 'الحالي (DZD)', lblEPrev: 'السابق (DZD)',
+        resH: 'حاسبة وكفاية الاحتياطي', lblTPct: 'نسبة الاحتياطي (%)',
+        setH: 'إعدادات النظام', lblCoName: 'اسم الشركة', lblDefLang: 'اللغة',
         lblDefCurr: 'العملة الافتراضية', lblProxy: 'رابط وسيط Gemini (اختياري)', btnReset: 'إعادة ضبط',
-        manualTxt: 'يدوي (Manual)', sysTxt: 'أساسي', liveTxt: 'مباشر API', delTxt: 'حذف',
-        chips: ['كم تبلغ السيولة الفائضة لدى الشركة؟', 'ما هو وضع السيولة الحالي؟', 'هل الالتزامات القادمة مغطاة؟', 'قارن هذا الشهر بالشهر الماضي', 'كم يجب أن أحتفظ كاحتياطي نقدي؟']
+        mTxt: 'يدوي (Manual)', sTxt: 'أساسي', lTxt: 'مباشر API', dTxt: 'حذف',
+        chips: ['كم تبلغ السيولة الفائضة لدى الشركة؟', 'ما هو وضع السيولة الحالي؟', 'هل الالتزامات القادمة مغطاة؟', 'قارن هذا الشهر بالشهر الماضي']
       },
       fr: {
-        appName: 'Système Détection Excédent Trésorerie',
+        splashTitle: 'Système Intelligent de Détection des Excédents',
+        splashSub: 'Écran d’accueil — choisissez la langue, la devise et l’entreprise puis entrez',
+        phCoName: 'Ex. Entreprise Financière',
+        btnEnter: 'Entrer dans l’application',
+        btnSplash: 'Accueil',
+        appDef: 'Système Détection Excédent Trésorerie',
         b1: 'Accueil', b2: 'Comptes', b3: 'Obligations', b4: 'Devises', b5: 'Calcul',
-        b6: 'Lois/Règles', b7: 'Insights', b8: 'Assistant', b9: 'Rapports', b10: 'Prévisions',
+        b6: 'Lois', b7: 'Insights', b8: 'Assistant', b9: 'Rapports', b10: 'Prévisions',
         b11: 'Dépenses', b12: 'Réserve', b13: 'Réglages',
-        kTotalCash: 'Trésorerie totale (DZD)', kReqCash: 'Trésorerie requise (DZD)',
-        kExcess: 'Excédent (DZD)', kShortage: 'Déficit (DZD)',
-        pReq: 'Requis', pExcess: 'Excédent', pShort: 'Déficit',
+        kTotal: 'Trésorerie totale (DZD)', kReq: 'Trésorerie requise (DZD)',
+        kExc: 'Excédent (DZD)', kSh: 'Déficit (DZD)',
+        tReq: 'Requis', tExc: 'Excédent', tSh: 'Déficit',
         currDist: 'Répartition par devise (en DZD)', monthTrend: 'Évolution mensuelle (M DZD)',
-        aiSummary: 'Résumé financier (données réelles)', alertsTitle: 'Alertes financières',
-        addAccTitle: 'Ajouter un compte', lblAccName: 'Nom du compte', phAccName: 'Ex. Compte BADR',
-        lblOrigAmt: 'Montant initial', phAmt: '0.00', lblCurr: 'Devise', btnAdd: 'Ajouter',
-        oblTitle: 'Obligations & Réserve (DZD)', lblUpcomingExp: 'Obligations à venir (DZD)',
-        lblReserveAmt: 'Réserve requise (DZD)', lblPrevCash: 'Trésorerie mois passé (DZD)',
-        lblPrevExp: 'Dépenses mois passé (DZD)', btnSave: 'Enregistrer',
-        fxTitle: 'Taux de change vers DZD', lblRateDzd: 'Taux (1 unité en DZD)', lblDate: 'Date MAJ',
+        aiSum: 'Résumé financier (données réelles)', alertsH: 'Alertes financières',
+        addAccH: 'Ajouter un compte', lblAcc: 'Nom du compte', phAcc: 'Ex. Compte BADR',
+        lblAmt: 'Montant initial', lblCurr: 'Devise', btnAdd: 'Ajouter',
+        oblH: 'Obligations & Réserve (DZD)', lblUpc: 'Obligations à venir (DZD)',
+        lblRes: 'Réserve requise (DZD)', lblPCash: 'Trésorerie mois passé (DZD)',
+        lblPExp: 'Dépenses mois passé (DZD)', btnSave: 'Enregistrer',
+        fxH: 'Taux de change vers DZD', lblRate: 'Taux (1 unité en DZD)', lblDate: 'Date MAJ',
         btnSaveRate: 'Enregistrer', btnLiveFx: 'API Live', phCurrName: 'Nom devise', phRate: 'Taux',
-        addCurrTitle: 'Nouvelle devise', calcTitle: 'Calculatrice excédent & rendement', lblYield: 'Rendement (%)',
-        btnCalc: 'Calculer', btnSyncData: 'Données réelles', convTitle: 'Convertisseur', lblFrom: 'De', lblTo: 'Vers',
-        rulesTitle: 'Analyse et déduction des lois de calcul',
-        rulesDesc: 'Formules financières appliquées et ratios déduits automatiquement de vos données.',
-        customRuleLbl: 'Déduction d’une règle de sécurité personnalisée', lblSafetyFactor: 'Facteur sécurité (ex. 1.15)',
-        btnDeduce: 'Déduire loi', insightsTitle: 'Insights financiers', aiTitle: 'Assistant Financier IA',
-        btnClear: 'Effacer', phChat: 'Posez une question...', btnSend: 'Envoyer',
-        secNotice: 'Sécurité : ne jamais exposer les clés API côté client ou GitHub public. GitHub Pages est statique ; utilisez un proxy backend avec variables d’environnement pour Gemini.',
-        repTitle: 'Rapports (PDF / CSV)', btnCsv: 'Export CSV', btnPdf: 'Export / Print PDF',
-        fcTitle: 'Prévisions 6 mois', lblRevGrowth: 'Croissance revenus (%)', lblExpGrowth: 'Croissance dépenses (%)',
-        expTitle: 'Évolution des dépenses', lblExpItem: 'Poste', phExpItem: 'Ex. Logistique',
-        lblCurrAmt: 'Mois actuel (DZD)', lblPrevAmt: 'Mois passé (DZD)',
-        resTitle: 'Réserve de sécurité', lblTargetPct: 'Cible réserve (%)',
-        setTitle: 'Paramètres', lblCoName: 'Entreprise', lblDefLang: 'Langue',
+        addCurrH: 'Nouvelle devise', calcH: 'Calculatrice excédent', lblYield: 'Rendement (%)',
+        btnCalc: 'Calculer', btnSync: 'Données réelles', convH: 'Convertisseur', lblFrom: 'De', lblTo: 'Vers',
+        rulesH: 'Analyse et déduction des lois de calcul',
+        rulesSub: 'Formules et règles déduites automatiquement de vos données.',
+        lblFactor: 'Facteur sécurité (ex. 1.15)', btnDeduce: 'Déduire loi',
+        insH: 'Insights financiers', aiH: 'Assistant Financier IA', btnClear: 'Effacer',
+        phChat: 'Posez une question...', btnSend: 'Envoyer',
+        secNote: 'Sécurité : ne jamais exposer les clés API côté client ou GitHub public. GitHub Pages est statique ; utilisez un proxy backend avec variables d’environnement pour Gemini.',
+        repH: 'Rapports (PDF / CSV)', btnCsv: 'Export CSV', btnPdf: 'Export / Print PDF',
+        fcH: 'Prévisions 6 mois', lblRG: 'Croissance revenus (%)', lblEG: 'Croissance dépenses (%)',
+        expH: 'Évolution des dépenses', lblEItem: 'Poste', phEItem: 'Ex. Logistique',
+        lblECurr: 'Actuel (DZD)', lblEPrev: 'Passé (DZD)',
+        resH: 'Réserve de sécurité', lblTPct: 'Cible réserve (%)',
+        setH: 'Paramètres', lblCoName: 'Entreprise', lblDefLang: 'Langue',
         lblDefCurr: 'Devise par défaut', lblProxy: 'URL proxy Gemini (optionnel)', btnReset: 'Réinitialiser',
-        manualTxt: 'Manuel', sysTxt: 'Base', liveTxt: 'API Live', delTxt: 'Suppr.',
+        mTxt: 'Manuel', sTxt: 'Base', lTxt: 'API Live', dTxt: 'Suppr.',
         chips: ['Quel est l’excédent de trésorerie ?', 'Quelle est notre liquidité ?', 'Les dépenses sont-elles couvertes ?', 'Comparez ce mois au mois dernier']
       },
       en: {
-        appName: 'Smart Excess Cash Detection System',
+        splashTitle: 'Smart Excess Cash Detection System',
+        splashSub: 'Entry screen — select language, currency, and company name to enter',
+        phCoName: 'e.g. Atlas Financial Corp',
+        btnEnter: 'Enter Application',
+        btnSplash: 'Entry',
+        appDef: 'Smart Excess Cash Detection System',
         b1: 'Home', b2: 'Accounts', b3: 'Obligations', b4: 'Currencies', b5: 'Calc',
         b6: 'Rules', b7: 'Insights', b8: 'AI Chat', b9: 'Reports', b10: 'Forecast',
         b11: 'Expenses', b12: 'Reserve', b13: 'Settings',
-        kTotalCash: 'Total Cash (DZD)', kReqCash: 'Required Cash (DZD)',
-        kExcess: 'Excess Cash (DZD)', kShortage: 'Cash Shortage (DZD)',
-        pReq: 'Required', pExcess: 'Excess', pShort: 'Shortage',
+        kTotal: 'Total Cash (DZD)', kReq: 'Required Cash (DZD)',
+        kExc: 'Excess Cash (DZD)', kSh: 'Cash Shortage (DZD)',
+        tReq: 'Required', tExc: 'Excess', tSh: 'Shortage',
         currDist: 'Currency Distribution (in DZD)', monthTrend: 'Monthly Trend (M DZD)',
-        aiSummary: 'Financial Summary (Actual Data)', alertsTitle: 'Financial Alerts',
-        addAccTitle: 'Add Account', lblAccName: 'Account Name', phAccName: 'e.g. Main Account',
-        lblOrigAmt: 'Original Amount', phAmt: '0.00', lblCurr: 'Currency', btnAdd: 'Add',
-        oblTitle: 'Obligations & Reserve (DZD)', lblUpcomingExp: 'Upcoming Obligations (DZD)',
-        lblReserveAmt: 'Required Reserve (DZD)', lblPrevCash: 'Prior Month Cash (DZD)',
-        lblPrevExp: 'Prior Month Expenses (DZD)', btnSave: 'Save',
-        fxTitle: 'Exchange Rates to DZD', lblRateDzd: 'Rate (1 unit in DZD)', lblDate: 'Updated Date',
+        aiSum: 'Financial Summary (Actual Data)', alertsH: 'Financial Alerts',
+        addAccH: 'Add Account', lblAcc: 'Account Name', phAcc: 'e.g. Main Account',
+        lblAmt: 'Original Amount', lblCurr: 'Currency', btnAdd: 'Add',
+        oblH: 'Obligations & Reserve (DZD)', lblUpc: 'Upcoming Obligations (DZD)',
+        lblRes: 'Required Reserve (DZD)', lblPCash: 'Prior Month Cash (DZD)',
+        lblPExp: 'Prior Month Expenses (DZD)', btnSave: 'Save',
+        fxH: 'Exchange Rates to DZD', lblRate: 'Rate (1 unit in DZD)', lblDate: 'Updated Date',
         btnSaveRate: 'Save Manual', btnLiveFx: 'Live API', phCurrName: 'Currency Name', phRate: 'Rate',
-        addCurrTitle: 'Add Currency', calcTitle: 'Excess & Yield Calculator', lblYield: 'Annual Yield (%)',
-        btnCalc: 'Calculate', btnSyncData: 'Company Data', convTitle: 'Currency Converter', lblFrom: 'From', lblTo: 'To',
-        rulesTitle: 'Calculation Laws Analysis & Deduction',
-        rulesDesc: 'Core formulas and financial ratios deduced directly from your actual stored figures.',
-        customRuleLbl: 'Deduce Custom Safety Threshold Rule', lblSafetyFactor: 'Safety Factor (e.g. 1.15)',
-        btnDeduce: 'Deduce Law', insightsTitle: 'Smart Financial Insights', aiTitle: 'AI Financial Assistant',
-        btnClear: 'Clear', phChat: 'Ask about cash, excess, expenses...', btnSend: 'Send',
-        secNotice: 'Security Notice: NEVER place API keys in frontend JS or public GitHub repos. GitHub Pages is static hosting and cannot secure secrets; use a backend proxy with env vars for Gemini.',
-        repTitle: 'Reports (PDF / CSV)', btnCsv: 'Export CSV', btnPdf: 'Export / Print PDF',
-        fcTitle: '6-Month Forecast', lblRevGrowth: 'Revenue Growth (%)', lblExpGrowth: 'Expense Growth (%)',
-        expTitle: 'Expense Variance Analysis', lblExpItem: 'Expense Item', phExpItem: 'e.g. Logistics',
-        lblCurrAmt: 'Current Month (DZD)', lblPrevAmt: 'Prior Month (DZD)',
-        resTitle: 'Cash Reserve Adequacy', lblTargetPct: 'Target Reserve (%)',
-        setTitle: 'System Settings', lblCoName: 'Company Name', lblDefLang: 'Language',
+        addCurrH: 'Add Currency', calcH: 'Excess & Yield Calculator', lblYield: 'Annual Yield (%)',
+        btnCalc: 'Calculate', btnSync: 'Company Data', convH: 'Currency Converter', lblFrom: 'From', lblTo: 'To',
+        rulesH: 'Calculation Laws Analysis & Deduction',
+        rulesSub: 'Formulas and rules deduced automatically from your stored figures.',
+        lblFactor: 'Safety Factor (e.g. 1.15)', btnDeduce: 'Deduce Law',
+        insH: 'Smart Financial Insights', aiH: 'AI Financial Assistant', btnClear: 'Clear',
+        phChat: 'Ask about cash, excess, expenses...', btnSend: 'Send',
+        secNote: 'Security Notice: NEVER expose API keys in frontend JS or public GitHub repos. GitHub Pages is static hosting and cannot securely store secret credentials; use a backend proxy with env vars for Gemini.',
+        repH: 'Reports (PDF / CSV)', btnCsv: 'Export CSV', btnPdf: 'Export / Print PDF',
+        fcH: '6-Month Forecast', lblRG: 'Revenue Growth (%)', lblEG: 'Expense Growth (%)',
+        expH: 'Expense Variance Analysis', lblEItem: 'Expense Item', phEItem: 'e.g. Logistics',
+        lblECurr: 'Current (DZD)', lblEPrev: 'Prior (DZD)',
+        resH: 'Cash Reserve Adequacy', lblTPct: 'Target Reserve (%)',
+        setH: 'System Settings', lblCoName: 'Company Name', lblDefLang: 'Language',
         lblDefCurr: 'Default Currency', lblProxy: 'Gemini Proxy URL (Optional)', btnReset: 'Reset Data',
-        manualTxt: 'Manual', sysTxt: 'Base', liveTxt: 'Live API', delTxt: 'Delete',
+        mTxt: 'Manual', sTxt: 'Base', lTxt: 'Live API', dTxt: 'Delete',
         chips: ['How much excess cash does my company have?', 'What is my current liquidity situation?', 'Are my upcoming expenses covered?', 'Compare this month with last month']
       }
     };
 
-    function initState() {
+    function defaultState() {
       return {
+        entered: false,
         coName: '',
         lang: 'ar',
         viewCurr: 'DZD',
-        currencies: structuredClone(CURRENCIES),
+        currencies: cloneObj(CURR_BASE),
         accounts: [
           { id: 1, name: 'حساب التشغيل الرئيسي / Main DZD', amt: 18500000, curr: 'DZD' },
           { id: 2, name: 'حساب العملة الصعبة / EUR', amt: 24000, curr: 'EUR' },
           { id: 3, name: 'حساب التصدير / USD', amt: 15000, curr: 'USD' }
         ],
-        obl: {
-          upcoming: 9200000,
-          reserve: 4500000,
-          prevCash: 19800000,
-          prevExp: 7800000
-        },
+        obl: { upcoming: 9200000, reserve: 4500000, pCash: 19800000, pExp: 7800000 },
         expItems: [
-          { id: 1, name: 'الرواتب والأجور / Payroll', currVal: 5200000, prevVal: 4900000 },
-          { id: 2, name: 'الموردون واللوجستيك / Suppliers', currVal: 4000000, prevVal: 2900000 }
+          { id: 1, name: 'الرواتب والأجور / Payroll', cVal: 5200000, pVal: 4900000 },
+          { id: 2, name: 'الموردون / Suppliers', cVal: 4000000, pVal: 2900000 }
         ],
         history: [
           { m: '08', cash: 16200000 },
@@ -917,47 +813,55 @@
       };
     }
 
-    let st = loadSt();
+    let state = readState();
 
-    function loadSt() {
+    function readState() {
       try {
-        const raw = localStorage.getItem(KEY);
-        if (!raw) return initState();
-        const p = JSON.parse(raw);
-        return { ...initState(), ...p, currencies: { ...structuredClone(CURRENCIES), ...(p.currencies || {}) } };
+        const raw = localStorage.getItem(STORE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        const base = defaultState();
+        return {
+          ...base,
+          ...parsed,
+          obl: { ...base.obl, ...(parsed.obl || {}) },
+          currencies: { ...cloneObj(CURR_BASE), ...(parsed.currencies || {}) }
+        };
       } catch {
-        return initState();
+        return defaultState();
       }
     }
 
-    function saveSt() {
-      localStorage.setItem(KEY, JSON.stringify(st));
+    function persist() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {}
     }
 
-    function esc(s) {
-      return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    function esc(str) {
+      return String(str || '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
     }
 
-    function fmtNum(n, d = 2) {
-      const loc = st.lang === 'ar' ? 'ar-DZ' : st.lang === 'fr' ? 'fr-FR' : 'en-US';
-      return Number(n || 0).toLocaleString(loc, { minimumFractionDigits: d, maximumFractionDigits: d });
+    function fmtN(num, dec = 2) {
+      const loc = state.lang === 'ar' ? 'ar-DZ' : state.lang === 'fr' ? 'fr-FR' : 'en-US';
+      return Number(num || 0).toLocaleString(loc, { minimumFractionDigits: dec, maximumFractionDigits: dec });
     }
 
-    function fmtMoney(dzdVal, code = st.viewCurr) {
-      const c = st.currencies[code] || st.currencies.DZD;
-      const val = (Number(dzdVal) || 0) / (c.rate || 1);
-      return `${fmtNum(val)} ${c.sym} (${c.code})`;
+    function fmtCurr(dzdVal, code = state.viewCurr) {
+      const c = state.currencies[code] || state.currencies.DZD;
+      const converted = (Number(dzdVal) || 0) / (c.rate || 1);
+      return `${fmtN(converted)} ${c.sym} (${c.code})`;
     }
 
-    function calcAll() {
-      const accs = st.accounts.map(a => {
-        const c = st.currencies[a.curr] || st.currencies.DZD;
+    function compute() {
+      const accs = (state.accounts || []).map(a => {
+        const c = state.currencies[a.curr] || state.currencies.DZD;
         const dzd = (Number(a.amt) || 0) * (c.rate || 1);
         return { ...a, dzd, cObj: c };
       });
-      const totalCash = accs.reduce((s, a) => s + a.dzd, 0);
-      const upcoming = Number(st.obl.upcoming) || 0;
-      const reserve = Number(st.obl.reserve) || 0;
+      const totalCash = accs.reduce((sum, x) => sum + x.dzd, 0);
+      const upcoming = Number(state.obl.upcoming) || 0;
+      const reserve = Number(state.obl.reserve) || 0;
       const reqCash = upcoming + reserve;
       const excess = Math.max(0, totalCash - reqCash);
       const shortage = Math.max(0, upcoming - totalCash);
@@ -968,14 +872,20 @@
       return { accs, totalCash, upcoming, reserve, reqCash, excess, shortage, byCurr };
     }
 
+    function syncScreenMode() {
+      document.body.classList.toggle('app-open', Boolean(state.entered));
+    }
+
     function applyLang() {
-      const t = DICT[st.lang] || DICT.ar;
-      document.documentElement.lang = st.lang;
-      document.documentElement.dir = st.lang === 'ar' ? 'rtl' : 'ltr';
-      document.body.classList.toggle('ltr', st.lang !== 'ar');
-      document.getElementById('langSelect').value = st.lang;
-      document.getElementById('setLang').value = st.lang;
-      document.getElementById('topTitle').textContent = st.coName || t.appName;
+      const t = LANGS[state.lang] || LANGS.ar;
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+      document.body.classList.toggle('ltr', state.lang !== 'ar');
+
+      document.getElementById('splashLang').value = state.lang;
+      document.getElementById('langSelect').value = state.lang;
+      document.getElementById('setLang').value = state.lang;
+      document.getElementById('headerTitle').textContent = state.coName || t.appDef;
 
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const k = el.getAttribute('data-i18n');
@@ -991,62 +901,62 @@
     }
 
     function fillSelects() {
-      const codes = Object.keys(st.currencies);
-      const html = codes.map(c => `<option value="${c}">${c} - ${st.currencies[c].name[st.lang] || c}</option>`).join('');
+      const codes = Object.keys(state.currencies);
+      const opts = codes.map(c => `<option value="${c}">${c} - ${esc(state.currencies[c].name[state.lang] || c)}</option>`).join('');
 
-      const vSel = document.getElementById('viewCurrSelect');
-      vSel.innerHTML = codes.map(c => `<option value="${c}">${c}</option>`).join('');
-      vSel.value = st.viewCurr;
+      const spC = document.getElementById('splashCurr');
+      spC.innerHTML = opts;
+      spC.value = state.viewCurr;
 
-      const sCurr = document.getElementById('setCurr');
-      sCurr.innerHTML = html;
-      sCurr.value = st.viewCurr;
+      const vC = document.getElementById('viewCurrSelect');
+      vC.innerHTML = codes.map(c => `<option value="${c}">${c}</option>`).join('');
+      vC.value = state.viewCurr;
 
-      const aCurr = document.getElementById('accCurr');
-      const prevA = aCurr.value || 'DZD';
-      aCurr.innerHTML = html;
-      aCurr.value = prevA;
+      const sC = document.getElementById('setCurr');
+      sC.innerHTML = opts;
+      sC.value = state.viewCurr;
+
+      const aC = document.getElementById('accCurr');
+      const pA = aC.value || 'DZD';
+      aC.innerHTML = opts;
+      aC.value = pA;
 
       const cvF = document.getElementById('cvFrom');
       const cvT = document.getElementById('cvTo');
       const pF = cvF.value || 'EUR';
       const pT = cvT.value || 'DZD';
-      cvF.innerHTML = html;
-      cvT.innerHTML = html;
+      cvF.innerHTML = opts;
+      cvT.innerHTML = opts;
       cvF.value = pF;
       cvT.value = pT;
 
-      const fxS = document.getElementById('fxCurrSel');
+      const fxS = document.getElementById('fxSel');
       const pFx = fxS.value;
       const nonDzd = codes.filter(c => c !== 'DZD');
-      fxS.innerHTML = nonDzd.map(c => `<option value="${c}">${c} - ${st.currencies[c].name[st.lang] || c}</option>`).join('');
-      if (pFx && st.currencies[pFx]) fxS.value = pFx;
-      const curFx = st.currencies[fxS.value];
+      fxS.innerHTML = nonDzd.map(c => `<option value="${c}">${c} - ${esc(state.currencies[c].name[state.lang] || c)}</option>`).join('');
+      if (pFx && state.currencies[pFx]) fxS.value = pFx;
+      const curFx = state.currencies[fxS.value];
       if (curFx) {
-        document.getElementById('fxRateVal').value = curFx.rate;
-        document.getElementById('fxDateVal').value = curFx.date || '2026-12-14';
+        document.getElementById('fxRate').value = curFx.rate;
+        document.getElementById('fxDate').value = curFx.date || '2026-12-14';
       }
     }
 
     function renderRules(m) {
-      const covRatio = m.reqCash > 0 ? (m.totalCash / m.reqCash) : 0;
-      const excessRatio = m.totalCash > 0 ? ((m.excess / m.totalCash) * 100) : 0;
+      const cov = m.reqCash > 0 ? (m.totalCash / m.reqCash) : 0;
+      const pctEx = m.totalCash > 0 ? ((m.excess / m.totalCash) * 100) : 0;
 
-      document.getElementById('formulasBox').innerHTML = `
-        <div class="formula-box"><strong>1. إجمالي السيولة (DZD):</strong> مجموع (رصيد كل حساب × سعر صرفه إلى DZD) = <strong>${fmtMoney(m.totalCash)}</strong></div>
-        <div class="formula-box"><strong>2. السيولة المطلوبة (DZD):</strong> الالتزامات القادمة + الاحتياطي المطلوب = <strong>${fmtMoney(m.reqCash)}</strong></div>
-        <div class="formula-box"><strong>3. السيولة الفائضة (DZD):</strong> الأكبر من (إجمالي السيولة − السيولة المطلوبة) أو 0 = <strong>${fmtMoney(m.excess)}</strong></div>
-        <div class="formula-box"><strong>4. عجز السيولة (DZD):</strong> الأكبر من (الالتزامات القادمة − إجمالي السيولة) أو 0 = <strong>${fmtMoney(m.shortage)}</strong></div>
+      document.getElementById('formulasList').innerHTML = `
+        <div class="rule-card"><strong>1. إجمالي السيولة (DZD):</strong> مجموع (رصيد الحساب × سعر الصرف إلى DZD) = <strong>${fmtCurr(m.totalCash)}</strong></div>
+        <div class="rule-card"><strong>2. السيولة المطلوبة (DZD):</strong> الالتزامات القادمة + الاحتياطي المطلوب = <strong>${fmtCurr(m.reqCash)}</strong></div>
+        <div class="rule-card"><strong>3. السيولة الفائضة (DZD):</strong> الحد الأقصى لـ (إجمالي السيولة − السيولة المطلوبة, 0) = <strong>${fmtCurr(m.excess)}</strong></div>
+        <div class="rule-card"><strong>4. عجز السيولة (DZD):</strong> الحد الأقصى لـ (الالتزامات القادمة − إجمالي السيولة, 0) = <strong>${fmtCurr(m.shortage)}</strong></div>
       `;
 
-      document.getElementById('deducedRulesBox').innerHTML = `
-        <div><strong>نسبة تغطية المطلوب (Coverage Ratio):</strong> ${covRatio.toFixed(2)}x</div>
-        <div><strong>نسبة السيولة الفائضة من الإجمالي:</strong> ${excessRatio.toFixed(1)}%</div>
-        <div><strong>الاستنتاج التلقائي:</strong> ${
-          covRatio >= 1
-            ? 'السيولة الحالية تغطي الالتزامات والاحتياطي وتولد فائضاً قابلاً للتحليل أو التوظيف.'
-            : 'السيولة الحالية أقل من إجمالي المطلوب وتحتاج إلى مراقبة التدفقات أو تعزيز الاحتياطي.'
-        }</div>
+      document.getElementById('deductionOut').innerHTML = `
+        <div><strong>نسبة التغطية:</strong> ${cov.toFixed(2)}x</div>
+        <div><strong>نسبة الفائض من الإجمالي:</strong> ${pctEx.toFixed(1)}%</div>
+        <div><strong>الاستنتاج:</strong> ${cov >= 1 ? 'الرصيد يغطي المطلوب ويحقق فائضاً.' : 'الرصيد أقل من إجمالي المطلوب ويحتاج متابعة.'}</div>
       `;
     }
 
@@ -1054,178 +964,177 @@
       const cash = parseFloat(document.getElementById('cCash').value) || 0;
       const exp = parseFloat(document.getElementById('cExp').value) || 0;
       const res = parseFloat(document.getElementById('cRes').value) || 0;
-      const yld = parseFloat(document.getElementById('cYield').value) || 0;
-
+      const yld = parseFloat(document.getElementById('cYld').value) || 0;
       const req = exp + res;
       const ex = Math.max(0, cash - req);
       const sh = Math.max(0, exp - cash);
       const ann = ex * (yld / 100);
 
-      document.getElementById('calcOutput').innerHTML = `
-        <div><strong>${DICT[st.lang].kReqCash}:</strong> ${fmtNum(req)} DZD</div>
-        <div><strong>${DICT[st.lang].kExcess}:</strong> ${fmtNum(ex)} DZD</div>
-        <div><strong>${DICT[st.lang].kShortage}:</strong> ${fmtNum(sh)} DZD</div>
-        <div><strong>عائد سنوي تقديري للفائض (${yld}%):</strong> ${fmtNum(ann)} DZD</div>
+      document.getElementById('cOut').innerHTML = `
+        <div><strong>${LANGS[state.lang].kReq}:</strong> ${fmtN(req)} DZD</div>
+        <div><strong>${LANGS[state.lang].kExc}:</strong> ${fmtN(ex)} DZD</div>
+        <div><strong>${LANGS[state.lang].kSh}:</strong> ${fmtN(sh)} DZD</div>
+        <div><strong>عائد سنوي تقديري (${yld}%):</strong> ${fmtN(ann)} DZD</div>
       `;
     }
 
     function runConv() {
       const amt = parseFloat(document.getElementById('cvAmt').value) || 0;
-      const f = st.currencies[document.getElementById('cvFrom').value] || st.currencies.DZD;
-      const t = st.currencies[document.getElementById('cvTo').value] || st.currencies.DZD;
+      const f = state.currencies[document.getElementById('cvFrom').value] || state.currencies.DZD;
+      const t = state.currencies[document.getElementById('cvTo').value] || state.currencies.DZD;
       const dzd = amt * f.rate;
       const out = dzd / (t.rate || 1);
-      document.getElementById('cvOutput').innerHTML = `
-        <strong>${fmtNum(amt)} ${f.sym} (${f.code}) = ${fmtNum(out)} ${t.sym} (${t.code})</strong>
-        <div class="kpi-sub">DZD: ${fmtNum(dzd)} د.ج | 1 ${f.code} = ${fmtNum(f.rate, 4)} DZD (${f.date || ''})</div>
+      document.getElementById('cvOut').innerHTML = `
+        <strong>${fmtN(amt)} ${esc(f.sym)} (${f.code}) = ${fmtN(out)} ${esc(t.sym)} (${t.code})</strong>
+        <div class="sub-txt">DZD: ${fmtN(dzd)} د.ج · 1 ${f.code} = ${fmtN(f.rate, 4)} DZD (${esc(f.date || '')})</div>
       `;
     }
 
-    function buildInsights(m) {
+    function makeInsights(m) {
       const arr = [];
       if (m.excess > 0) {
-        arr.push({ cls: '', t: st.lang === 'ar' ? 'فائض سيولة مكتشف' : 'Excess Cash Detected', d: `${fmtMoney(m.excess)}` });
+        arr.push({ cls: '', t: state.lang === 'ar' ? 'فائض سيولة مكتشف' : 'Excess Cash Detected', d: fmtCurr(m.excess) });
       }
       if (m.shortage > 0 || m.totalCash < m.reqCash) {
-        arr.push({ cls: 'bad', t: st.lang === 'ar' ? 'تنبيه سيولة واحتياطي' : 'Liquidity Alert', d: `${fmtMoney(m.totalCash)} / ${fmtMoney(m.reqCash)}` });
+        arr.push({ cls: 'bad', t: state.lang === 'ar' ? 'تنبيه سيولة واحتياطي' : 'Liquidity Warning', d: `${fmtCurr(m.totalCash)} / ${fmtCurr(m.reqCash)}` });
       } else {
-        arr.push({ cls: '', t: st.lang === 'ar' ? 'الالتزامات والاحتياطي مغطاة' : 'Obligations & Reserve Covered', d: `${fmtMoney(m.reqCash)}` });
+        arr.push({ cls: '', t: state.lang === 'ar' ? 'الالتزامات والاحتياطي مغطاة' : 'Obligations & Reserve Covered', d: fmtCurr(m.reqCash) });
       }
-      const diffExp = m.upcoming - (Number(st.obl.prevExp) || 0);
+      const df = m.upcoming - (Number(state.obl.pExp) || 0);
       arr.push({
-        cls: diffExp > 0 ? 'warn' : '',
-        t: st.lang === 'ar' ? 'مقارنة المصروفات بالشهر السابق' : 'Monthly Expense Comparison',
-        d: `${fmtMoney(m.upcoming)} vs ${fmtMoney(st.obl.prevExp || 0)}`
+        cls: df > 0 ? 'warn' : '',
+        t: state.lang === 'ar' ? 'مقارنة المصروفات بالشهر السابق' : 'Monthly Expense Comparison',
+        d: `${fmtCurr(m.upcoming)} vs ${fmtCurr(state.obl.pExp || 0)}`
       });
       return arr;
     }
 
-    function buildAnswer(q, m) {
-      const lq = q.toLowerCase();
-      if (st.lang === 'ar') {
+    function makeReply(q, m) {
+      const lq = String(q || '').toLowerCase();
+      if (state.lang === 'ar') {
         if (lq.includes('فائض') || lq.includes('excess')) {
-          return `السيولة الفائضة الحالية: ${fmtMoney(m.excess)}\nإجمالي السيولة (DZD): ${fmtMoney(m.totalCash)}\nالسيولة المطلوبة (التزامات + احتياطي): ${fmtMoney(m.reqCash)}`;
+          return `السيولة الفائضة الحالية: ${fmtCurr(m.excess)}\nإجمالي السيولة (DZD): ${fmtCurr(m.totalCash)}\nالسيولة المطلوبة: ${fmtCurr(m.reqCash)}`;
         }
         if (lq.includes('شهر') || lq.includes('مقارن')) {
-          return `السيولة الحالية: ${fmtMoney(m.totalCash)} مقابل الشهر الماضي: ${fmtMoney(st.obl.prevCash || 0)}\nالالتزامات الحالية: ${fmtMoney(m.upcoming)} مقابل الشهر الماضي: ${fmtMoney(st.obl.prevExp || 0)}`;
+          return `السيولة الحالية: ${fmtCurr(m.totalCash)} مقابل الشهر الماضي: ${fmtCurr(state.obl.pCash || 0)}\nالالتزامات الحالية: ${fmtCurr(m.upcoming)} مقابل الشهر الماضي: ${fmtCurr(state.obl.pExp || 0)}`;
         }
-        return `الملخص من بياناتك الفعلية:\n• إجمالي السيولة: ${fmtMoney(m.totalCash)}\n• السيولة المطلوبة: ${fmtMoney(m.reqCash)}\n• السيولة الفائضة: ${fmtMoney(m.excess)}\n• عجز السيولة: ${fmtMoney(m.shortage)}`;
+        return `الملخص من بياناتك الفعلية:\n• إجمالي السيولة: ${fmtCurr(m.totalCash)}\n• السيولة المطلوبة: ${fmtCurr(m.reqCash)}\n• السيولة الفائضة: ${fmtCurr(m.excess)}\n• عجز السيولة: ${fmtCurr(m.shortage)}`;
       }
-      if (st.lang === 'fr') {
-        return `Données réelles :\n• Trésorerie totale : ${fmtMoney(m.totalCash)}\n• Requise : ${fmtMoney(m.reqCash)}\n• Excédent : ${fmtMoney(m.excess)}\n• Déficit : ${fmtMoney(m.shortage)}`;
+      if (state.lang === 'fr') {
+        return `Données réelles :\n• Trésorerie totale : ${fmtCurr(m.totalCash)}\n• Requise : ${fmtCurr(m.reqCash)}\n• Excédent : ${fmtCurr(m.excess)}\n• Déficit : ${fmtCurr(m.shortage)}`;
       }
-      return `Actual data:\n• Total Cash: ${fmtMoney(m.totalCash)}\n• Required: ${fmtMoney(m.reqCash)}\n• Excess: ${fmtMoney(m.excess)}\n• Shortage: ${fmtMoney(m.shortage)}`;
+      return `Actual data:\n• Total Cash: ${fmtCurr(m.totalCash)}\n• Required: ${fmtCurr(m.reqCash)}\n• Excess: ${fmtCurr(m.excess)}\n• Shortage: ${fmtCurr(m.shortage)}`;
     }
 
-    async function sendChat(q) {
-      const txt = q.trim();
+    async function sendMsg(q) {
+      const txt = String(q || '').trim();
       if (!txt) return;
-      const m = calcAll();
-      st.chat.push({ role: 'user', text: txt });
+      const m = compute();
+      state.chat.push({ role: 'user', text: txt });
 
-      if (st.proxy) {
+      if (state.proxy) {
         try {
-          const r = await fetch(st.proxy, {
+          const r = await fetch(state.proxy, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ question: txt, language: st.lang, context: { totalCash: m.totalCash, reqCash: m.reqCash, excess: m.excess, shortage: m.shortage } })
+            body: JSON.stringify({ question: txt, language: state.lang, context: { totalCash: m.totalCash, reqCash: m.reqCash, excess: m.excess, shortage: m.shortage } })
           });
           if (!r.ok) throw new Error('err');
           const d = await r.json();
-          st.chat.push({ role: 'ai', text: d.reply || buildAnswer(txt, m) });
+          state.chat.push({ role: 'ai', text: d.reply || makeReply(txt, m) });
         } catch {
-          st.chat.push({ role: 'ai', text: buildAnswer(txt, m) });
+          state.chat.push({ role: 'ai', text: makeReply(txt, m) });
         }
       } else {
-        st.chat.push({ role: 'ai', text: buildAnswer(txt, m) });
+        state.chat.push({ role: 'ai', text: makeReply(txt, m) });
       }
-      saveSt();
+      persist();
       renderChat();
     }
 
     function renderChat() {
       const box = document.getElementById('chatBox');
-      box.innerHTML = st.chat.map(item => `<div class="msg ${item.role}">${esc(item.text)}</div>`).join('');
+      box.innerHTML = (state.chat || []).map(x => `<div class="bubble ${x.role}">${esc(x.text)}</div>`).join('');
       box.scrollTop = box.scrollHeight;
     }
 
     function renderChips() {
-      const t = DICT[st.lang] || DICT.ar;
+      const t = LANGS[state.lang] || LANGS.ar;
       const el = document.getElementById('qChips');
       el.innerHTML = (t.chips || []).map(c => `<button type="button" class="chip" data-q="${esc(c)}">${esc(c)}</button>`).join('');
-      el.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => sendChat(b.getAttribute('data-q'))));
+      el.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => sendMsg(b.getAttribute('data-q'))));
     }
 
     function renderAll() {
       fillSelects();
-      const m = calcAll();
-      const t = DICT[st.lang] || DICT.ar;
+      const m = compute();
+      const t = LANGS[state.lang] || LANGS.ar;
 
-      document.getElementById('kpiTotal').textContent = fmtMoney(m.totalCash);
-      document.getElementById('kpiTotalSub').textContent = `${fmtNum(m.totalCash)} DZD`;
+      document.getElementById('kTotalVal').textContent = fmtCurr(m.totalCash);
+      document.getElementById('kTotalSub').textContent = `${fmtN(m.totalCash)} DZD`;
 
-      document.getElementById('kpiReq').textContent = fmtMoney(m.reqCash);
-      document.getElementById('kpiReqSub').textContent = `${fmtNum(m.reqCash)} DZD`;
+      document.getElementById('kReqVal').textContent = fmtCurr(m.reqCash);
+      document.getElementById('kReqSub').textContent = `${fmtN(m.reqCash)} DZD`;
 
-      document.getElementById('kpiExcess').textContent = fmtMoney(m.excess);
-      document.getElementById('kpiExcessSub').textContent = `${fmtNum(m.excess)} DZD`;
+      document.getElementById('kExcVal').textContent = fmtCurr(m.excess);
+      document.getElementById('kExcSub').textContent = `${fmtN(m.excess)} DZD`;
 
-      document.getElementById('kpiShort').textContent = fmtMoney(m.shortage);
-      document.getElementById('kpiShortSub').textContent = `${fmtNum(m.shortage)} DZD`;
+      document.getElementById('kShVal').textContent = fmtCurr(m.shortage);
+      document.getElementById('kShSub').textContent = `${fmtN(m.shortage)} DZD`;
 
-      document.getElementById('currDistBox').innerHTML = Object.entries(m.byCurr).map(([k, v]) => `
-        <div class="item-card"><strong>${k} (${st.currencies[k]?.sym || ''})</strong><span>${fmtMoney(v)}</span></div>
+      document.getElementById('currDistList').innerHTML = Object.entries(m.byCurr).map(([k, v]) => `
+        <div class="list-card"><strong>${esc(k)} (${esc(state.currencies[k]?.sym || '')})</strong><span>${fmtCurr(v)}</span></div>
       `).join('');
 
-      const ser = [...st.history, { m: '12', cash: m.totalCash }];
+      const ser = [...(state.history || []), { m: '12', cash: m.totalCash }];
       const mx = Math.max(...ser.map(x => x.cash), 1);
-      document.getElementById('monthChart').innerHTML = ser.map(x => {
+      document.getElementById('monthBars').innerHTML = ser.map(x => {
         const h = Math.max(8, Math.round((x.cash / mx) * 100));
-        return `<div class="bar-col"><small>${(x.cash / 1000000).toFixed(1)}M</small><div class="bar" style="height:${h}%"></div><strong>${x.m}</strong></div>`;
+        return `<div class="bar-col"><small>${(x.cash / 1000000).toFixed(1)}M</small><div class="bar" style="height:${h}%"></div><strong>${esc(x.m)}</strong></div>`;
       }).join('');
 
-      document.getElementById('dashSummaryText').textContent = buildAnswer('summary', m);
+      document.getElementById('dashSummary').textContent = makeReply('summary', m);
 
-      const ins = buildInsights(m);
-      document.getElementById('dashAlertsBox').innerHTML = ins.map(i => `<div class="insight-box ${i.cls}"><strong>${esc(i.t)}:</strong> ${esc(i.d)}</div>`).join('');
-      document.getElementById('insightsBox').innerHTML = ins.map(i => `<div class="insight-box ${i.cls}"><strong>${esc(i.t)}</strong><div class="kpi-sub">${esc(i.d)}</div></div>`).join('');
+      const ins = makeInsights(m);
+      document.getElementById('dashAlerts').innerHTML = ins.map(i => `<div class="rule-card"><strong>${esc(i.t)}:</strong> ${esc(i.d)}</div>`).join('');
+      document.getElementById('insList').innerHTML = ins.map(i => `<div class="rule-card"><strong>${esc(i.t)}</strong><div class="sub-txt">${esc(i.d)}</div></div>`).join('');
 
-      document.getElementById('accountsList').innerHTML = m.accs.map(a => {
-        const tag = a.cObj.code === 'DZD' ? t.sysTxt : (a.cObj.src === 'live' ? t.liveTxt : t.manualTxt);
+      document.getElementById('accCards').innerHTML = m.accs.map(a => {
+        const tag = a.cObj.code === 'DZD' ? t.sTxt : (a.cObj.src === 'live' ? t.lTxt : t.mTxt);
         return `
-          <div class="item-card">
+          <div class="list-card">
             <div>
               <strong>${esc(a.name)}</strong>
-              <div class="kpi-sub">${fmtNum(a.amt)} ${a.cObj.sym} (${a.curr}) · 1 ${a.curr} = ${fmtNum(a.cObj.rate, 4)} DZD · ${a.cObj.date || ''} <span class="pill pill-navy">${tag}</span></div>
+              <div class="sub-txt">${fmtN(a.amt)} ${esc(a.cObj.sym)} (${esc(a.curr)}) · 1 ${esc(a.curr)} = ${fmtN(a.cObj.rate, 4)} DZD · ${esc(a.cObj.date || '')} <span class="tag tag-info">${tag}</span></div>
             </div>
             <div style="display:flex; align-items:center; gap:8px;">
-              <strong>${fmtMoney(a.dzd)}</strong>
-              <button class="btn-danger" data-del-a="${a.id}">${t.delTxt}</button>
+              <strong>${fmtCurr(a.dzd)}</strong>
+              <button type="button" class="btn-del" data-del="${a.id}">${t.dTxt}</button>
             </div>
           </div>
         `;
       }).join('');
 
-      document.querySelectorAll('[data-del-a]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          st.accounts = st.accounts.filter(x => x.id !== Number(btn.getAttribute('data-del-a')));
-          saveSt();
+      document.querySelectorAll('[data-del]').forEach(b => {
+        b.addEventListener('click', () => {
+          state.accounts = state.accounts.filter(x => x.id !== Number(b.getAttribute('data-del')));
+          persist();
           renderAll();
         });
       });
 
-      document.getElementById('oblUpcoming').value = st.obl.upcoming;
-      document.getElementById('oblReserve').value = st.obl.reserve;
-      document.getElementById('oblPrevCash').value = st.obl.prevCash;
-      document.getElementById('oblPrevExp').value = st.obl.prevExp;
-      document.getElementById('oblSummaryBox').innerHTML = `<strong>${t.kReqCash}:</strong> ${fmtMoney(m.upcoming)} + ${fmtMoney(m.reserve)} = <strong>${fmtMoney(m.reqCash)}</strong>`;
+      document.getElementById('oblUpc').value = state.obl.upcoming;
+      document.getElementById('oblRes').value = state.obl.reserve;
+      document.getElementById('oblPCash').value = state.obl.pCash;
+      document.getElementById('oblPExp').value = state.obl.pExp;
+      document.getElementById('oblInfo').innerHTML = `<strong>${t.kReq}:</strong> ${fmtCurr(m.upcoming)} + ${fmtCurr(m.reserve)} = <strong>${fmtCurr(m.reqCash)}</strong>`;
 
-      document.getElementById('fxCardsList').innerHTML = Object.values(st.currencies).map(c => {
-        const sTag = c.code === 'DZD' ? t.sysTxt : (c.src === 'live' ? t.liveTxt : t.manualTxt);
+      document.getElementById('fxList').innerHTML = Object.values(state.currencies).map(c => {
+        const sTag = c.code === 'DZD' ? t.sTxt : (c.src === 'live' ? t.lTxt : t.mTxt);
         return `
-          <div class="item-card">
-            <div><strong>${c.code}</strong> - ${esc(c.name[st.lang] || c.code)} (${c.sym})</div>
-            <div><strong>${fmtNum(c.rate, 4)} DZD</strong> · <span class="pill pill-navy">${sTag}</span> · <span class="kpi-sub">${c.date || ''}</span></div>
+          <div class="list-card">
+            <div><strong>${esc(c.code)}</strong> - ${esc(c.name[state.lang] || c.code)} (${esc(c.sym)})</div>
+            <div><strong>${fmtN(c.rate, 4)} DZD</strong> · <span class="tag tag-info">${sTag}</span> · <span class="sub-txt">${esc(c.date || '')}</span></div>
           </div>
         `;
       }).join('');
@@ -1240,8 +1149,8 @@
       renderRules(m);
 
       // Forecast
-      const rG = (parseFloat(document.getElementById('fcRev').value) || 0) / 100;
-      const eG = (parseFloat(document.getElementById('fcExp').value) || 0) / 100;
+      const rG = (parseFloat(document.getElementById('fcR').value) || 0) / 100;
+      const eG = (parseFloat(document.getElementById('fcE').value) || 0) / 100;
       let fCash = m.totalCash;
       let fExp = m.upcoming;
       let fInf = m.upcoming * 1.1;
@@ -1251,137 +1160,163 @@
         fExp *= (1 + eG);
         fCash = Math.max(0, fCash + fInf - fExp);
         const fEx = Math.max(0, fCash - (fExp + m.reserve));
-        fcHtml += `<div class="item-card"><strong>M+${i}</strong><span>${fmtMoney(fCash)}</span><span class="pill pill-ok">${fmtMoney(fEx)}</span></div>`;
+        fcHtml += `<div class="list-card"><strong>M+${i}</strong><span>${fmtCurr(fCash)}</span><span class="tag tag-ok">${fmtCurr(fEx)}</span></div>`;
       }
-      document.getElementById('fcList').innerHTML = fcHtml;
+      document.getElementById('fcBox').innerHTML = fcHtml;
 
       // Expenses
-      document.getElementById('expItemsList').innerHTML = st.expItems.map(it => {
-        const df = (Number(it.currVal) || 0) - (Number(it.prevVal) || 0);
+      document.getElementById('expList').innerHTML = (state.expItems || []).map(it => {
+        const df = (Number(it.cVal) || 0) - (Number(it.pVal) || 0);
         return `
-          <div class="item-card">
-            <div><strong>${esc(it.name)}</strong><div class="kpi-sub">${fmtMoney(it.currVal)} vs ${fmtMoney(it.prevVal)}</div></div>
-            <span class="pill ${df > 0 ? 'pill-warn' : 'pill-ok'}">${df >= 0 ? '+' : ''}${fmtMoney(df)}</span>
+          <div class="list-card">
+            <div><strong>${esc(it.name)}</strong><div class="sub-txt">${fmtCurr(it.cVal)} vs ${fmtCurr(it.pVal)}</div></div>
+            <span class="tag ${df > 0 ? 'tag-warn' : 'tag-ok'}">${df >= 0 ? '+' : ''}${fmtCurr(df)}</span>
           </div>
         `;
       }).join('');
 
       // Reserve
-      const tPct = parseFloat(document.getElementById('resTargetPct').value) || 30;
-      const recRes = m.upcoming * (tPct / 100);
-      document.getElementById('resOutputBox').innerHTML = `
-        <div><strong>الاحتياطي المقترح (${tPct}% من الالتزامات):</strong> ${fmtMoney(recRes)}</div>
-        <div><strong>الاحتياطي الحالي المسجل:</strong> ${fmtMoney(m.reserve)}</div>
+      const tPct = parseFloat(document.getElementById('resPct').value) || 30;
+      const rec = m.upcoming * (tPct / 100);
+      document.getElementById('resBox').innerHTML = `
+        <div><strong>الاحتياطي المقترح (${tPct}%):</strong> ${fmtCurr(rec)}</div>
+        <div><strong>الاحتياطي الحالي:</strong> ${fmtCurr(m.reserve)}</div>
       `;
 
-      // Reports preview
-      document.getElementById('repSummaryBox').innerHTML = `
-        <div><strong>${t.kTotalCash}:</strong> ${fmtMoney(m.totalCash)}</div>
-        <div><strong>${t.kReqCash}:</strong> ${fmtMoney(m.reqCash)}</div>
-        <div><strong>${t.kExcess}:</strong> ${fmtMoney(m.excess)}</div>
-        <div><strong>${t.kShortage}:</strong> ${fmtMoney(m.shortage)}</div>
+      // Reports
+      document.getElementById('repBox').innerHTML = `
+        <div><strong>${t.kTotal}:</strong> ${fmtCurr(m.totalCash)}</div>
+        <div><strong>${t.kReq}:</strong> ${fmtCurr(m.reqCash)}</div>
+        <div><strong>${t.kExc}:</strong> ${fmtCurr(m.excess)}</div>
+        <div><strong>${t.kSh}:</strong> ${fmtCurr(m.shortage)}</div>
       `;
 
-      document.getElementById('setCo').value = st.coName || '';
-      document.getElementById('setProxy').value = st.proxy || '';
+      document.getElementById('splashCoName').value = state.coName || '';
+      document.getElementById('setCo').value = state.coName || '';
+      document.getElementById('setProxy').value = state.proxy || '';
       renderChat();
     }
 
-    document.querySelectorAll('.b-btn').forEach(b => {
-      b.addEventListener('click', () => {
-        document.querySelectorAll('.b-btn').forEach(x => x.classList.remove('active'));
+    // Splash events
+    document.getElementById('splashLang').addEventListener('change', e => {
+      state.lang = e.target.value;
+      persist();
+      applyLang();
+    });
+    document.getElementById('splashCurr').addEventListener('change', e => {
+      state.viewCurr = e.target.value;
+      persist();
+      renderAll();
+    });
+    document.getElementById('btnEnterApp').addEventListener('click', () => {
+      state.coName = document.getElementById('splashCoName').value.trim();
+      state.entered = true;
+      persist();
+      syncScreenMode();
+      applyLang();
+    });
+    document.getElementById('btnBackSplash').addEventListener('click', () => {
+      state.entered = false;
+      persist();
+      syncScreenMode();
+    });
+
+    // Bottom 13 buttons
+    document.querySelectorAll('.dock-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.dock-btn').forEach(x => x.classList.remove('active'));
         document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-        b.classList.add('active');
-        document.getElementById('page-' + b.getAttribute('data-tab')).classList.add('active');
+        btn.classList.add('active');
+        document.getElementById('page-' + btn.getAttribute('data-tab')).classList.add('active');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     });
 
-    document.getElementById('langSelect').addEventListener('change', e => { st.lang = e.target.value; saveSt(); applyLang(); });
-    document.getElementById('viewCurrSelect').addEventListener('change', e => { st.viewCurr = e.target.value; saveSt(); renderAll(); });
+    document.getElementById('langSelect').addEventListener('change', e => { state.lang = e.target.value; persist(); applyLang(); });
+    document.getElementById('viewCurrSelect').addEventListener('change', e => { state.viewCurr = e.target.value; persist(); renderAll(); });
 
     document.getElementById('btnAddAcc').addEventListener('click', () => {
       const name = document.getElementById('accName').value.trim();
       const amt = parseFloat(document.getElementById('accAmt').value);
       const curr = document.getElementById('accCurr').value;
       if (!name || Number.isNaN(amt)) return;
-      st.accounts.push({ id: Date.now(), name, amt, curr });
+      state.accounts.push({ id: Date.now(), name, amt, curr });
       document.getElementById('accName').value = '';
       document.getElementById('accAmt').value = '';
-      saveSt();
+      persist();
       renderAll();
     });
 
     document.getElementById('btnSaveObl').addEventListener('click', () => {
-      st.obl.upcoming = parseFloat(document.getElementById('oblUpcoming').value) || 0;
-      st.obl.reserve = parseFloat(document.getElementById('oblReserve').value) || 0;
-      st.obl.prevCash = parseFloat(document.getElementById('oblPrevCash').value) || 0;
-      st.obl.prevExp = parseFloat(document.getElementById('oblPrevExp').value) || 0;
-      saveSt();
+      state.obl.upcoming = parseFloat(document.getElementById('oblUpc').value) || 0;
+      state.obl.reserve = parseFloat(document.getElementById('oblRes').value) || 0;
+      state.obl.pCash = parseFloat(document.getElementById('oblPCash').value) || 0;
+      state.obl.pExp = parseFloat(document.getElementById('oblPExp').value) || 0;
+      persist();
       renderAll();
     });
 
-    document.getElementById('fxCurrSel').addEventListener('change', e => {
-      const c = st.currencies[e.target.value];
+    document.getElementById('fxSel').addEventListener('change', e => {
+      const c = state.currencies[e.target.value];
       if (c) {
-        document.getElementById('fxRateVal').value = c.rate;
-        document.getElementById('fxDateVal').value = c.date || '2026-12-14';
+        document.getElementById('fxRate').value = c.rate;
+        document.getElementById('fxDate').value = c.date || '2026-12-14';
       }
     });
 
     document.getElementById('btnSaveFx').addEventListener('click', () => {
-      const code = document.getElementById('fxCurrSel').value;
-      const rate = parseFloat(document.getElementById('fxRateVal').value);
-      const dt = document.getElementById('fxDateVal').value || new Date().toISOString().slice(0, 10);
-      if (!code || !st.currencies[code] || Number.isNaN(rate) || rate <= 0) return;
-      st.currencies[code].rate = rate;
-      st.currencies[code].src = 'manual';
-      st.currencies[code].date = dt;
-      saveSt();
+      const code = document.getElementById('fxSel').value;
+      const rate = parseFloat(document.getElementById('fxRate').value);
+      const dt = document.getElementById('fxDate').value || new Date().toISOString().slice(0, 10);
+      if (!code || !state.currencies[code] || Number.isNaN(rate) || rate <= 0) return;
+      state.currencies[code].rate = rate;
+      state.currencies[code].src = 'manual';
+      state.currencies[code].date = dt;
+      persist();
       renderAll();
     });
 
     document.getElementById('btnLiveFx').addEventListener('click', async () => {
-      const el = document.getElementById('fxStatus');
+      const msg = document.getElementById('fxMsg');
       try {
         const res = await fetch('https://open.er-api.com/v6/latest/DZD');
         if (!res.ok) throw new Error('err');
         const data = await res.json();
         const rMap = data.rates || {};
         const today = new Date().toISOString().slice(0, 10);
-        Object.keys(st.currencies).forEach(code => {
+        Object.keys(state.currencies).forEach(code => {
           if (code !== 'DZD' && rMap[code] > 0) {
-            st.currencies[code].rate = Number((1 / rMap[code]).toFixed(4));
-            st.currencies[code].src = 'live';
-            st.currencies[code].date = today;
+            state.currencies[code].rate = Number((1 / rMap[code]).toFixed(4));
+            state.currencies[code].src = 'live';
+            state.currencies[code].date = today;
           }
         });
-        saveSt();
+        persist();
         renderAll();
-        el.textContent = 'OK';
+        msg.textContent = 'OK';
       } catch {
-        el.textContent = st.lang === 'ar' ? 'تعذر جلب الأسعار المباشرة؛ الأسعار اليدوية محفوظة.' : 'Live FX unavailable; manual rates kept.';
+        msg.textContent = state.lang === 'ar' ? 'تعذر الوصول للواجهة المباشرة؛ الأسعار اليدوية محفوظة.' : 'Live FX unavailable; manual rates kept.';
       }
     });
 
     document.getElementById('btnAddCurr').addEventListener('click', () => {
-      const code = document.getElementById('newCurrCode').value.trim().toUpperCase();
-      const name = document.getElementById('newCurrName').value.trim() || code;
-      const sym = document.getElementById('newCurrSym').value.trim() || code;
-      const rate = parseFloat(document.getElementById('newCurrRate').value);
+      const code = document.getElementById('nCode').value.trim().toUpperCase();
+      const name = document.getElementById('nName').value.trim() || code;
+      const sym = document.getElementById('nSym').value.trim() || code;
+      const rate = parseFloat(document.getElementById('nRate').value);
       if (!code || Number.isNaN(rate) || rate <= 0) return;
-      st.currencies[code] = { code, name: { ar: name, fr: name, en: name }, sym, rate, src: 'manual', date: new Date().toISOString().slice(0, 10) };
-      document.getElementById('newCurrCode').value = '';
-      document.getElementById('newCurrName').value = '';
-      document.getElementById('newCurrSym').value = '';
-      document.getElementById('newCurrRate').value = '';
-      saveSt();
+      state.currencies[code] = { code, name: { ar: name, fr: name, en: name }, sym, rate, src: 'manual', date: new Date().toISOString().slice(0, 10) };
+      document.getElementById('nCode').value = '';
+      document.getElementById('nName').value = '';
+      document.getElementById('nSym').value = '';
+      document.getElementById('nRate').value = '';
+      persist();
       renderAll();
     });
 
-    document.getElementById('btnCalcNow').addEventListener('click', runCalc);
+    document.getElementById('btnCalcRun').addEventListener('click', runCalc);
     document.getElementById('btnCalcSync').addEventListener('click', () => {
-      const m = calcAll();
+      const m = compute();
       document.getElementById('cCash').value = Math.round(m.totalCash);
       document.getElementById('cExp').value = Math.round(m.upcoming);
       document.getElementById('cRes').value = Math.round(m.reserve);
@@ -1394,77 +1329,79 @@
     });
 
     document.getElementById('btnDeduce').addEventListener('click', () => {
-      const m = calcAll();
-      const factor = parseFloat(document.getElementById('ruleSafetyFactor').value) || 1;
-      const safeThreshold = m.reqCash * factor;
-      const investable = Math.max(0, m.totalCash - safeThreshold);
-      document.getElementById('customRuleResult').textContent =
-        `القانون المستنتج: حد الأمان = المطلوب × ${factor} = ${fmtMoney(safeThreshold)} | الفائض القابل للتوظيف بعد حد الأمان = ${fmtMoney(investable)}`;
+      const m = compute();
+      const f = parseFloat(document.getElementById('rFactor').value) || 1;
+      const safeCap = m.reqCash * f;
+      const inv = Math.max(0, m.totalCash - safeCap);
+      document.getElementById('customLawOut').textContent =
+        `القانون المستنتج: حد الأمان = المطلوب × ${f} = ${fmtCurr(safeCap)} | الفائض القابل للتوظيف = ${fmtCurr(inv)}`;
     });
 
     document.getElementById('btnSendChat').addEventListener('click', () => {
-      const inp = document.getElementById('chatInput');
-      sendChat(inp.value);
+      const inp = document.getElementById('chatInp');
+      sendMsg(inp.value);
       inp.value = '';
     });
-    document.getElementById('chatInput').addEventListener('keydown', e => {
-      if (e.key === 'Enter') { sendChat(e.target.value); e.target.value = ''; }
+    document.getElementById('chatInp').addEventListener('keydown', e => {
+      if (e.key === 'Enter') { sendMsg(e.target.value); e.target.value = ''; }
     });
-    document.getElementById('btnClearChat').addEventListener('click', () => { st.chat = []; saveSt(); renderChat(); });
+    document.getElementById('btnClearChat').addEventListener('click', () => { state.chat = []; persist(); renderChat(); });
 
-    document.getElementById('btnRunFc').addEventListener('click', renderAll);
+    document.getElementById('btnFcRun').addEventListener('click', renderAll);
 
-    document.getElementById('btnAddExpItem').addEventListener('click', () => {
-      const name = document.getElementById('expItemName').value.trim();
-      const currVal = parseFloat(document.getElementById('expCurrVal').value) || 0;
-      const prevVal = parseFloat(document.getElementById('expPrevVal').value) || 0;
+    document.getElementById('btnAddExp').addEventListener('click', () => {
+      const name = document.getElementById('eName').value.trim();
+      const cVal = parseFloat(document.getElementById('eCurr').value) || 0;
+      const pVal = parseFloat(document.getElementById('ePrev').value) || 0;
       if (!name) return;
-      st.expItems.push({ id: Date.now(), name, currVal, prevVal });
-      document.getElementById('expItemName').value = '';
-      document.getElementById('expCurrVal').value = '';
-      document.getElementById('expPrevVal').value = '';
-      saveSt();
+      state.expItems.push({ id: Date.now(), name, cVal, pVal });
+      document.getElementById('eName').value = '';
+      document.getElementById('eCurr').value = '';
+      document.getElementById('ePrev').value = '';
+      persist();
       renderAll();
     });
 
-    document.getElementById('btnCalcRes').addEventListener('click', renderAll);
+    document.getElementById('btnResRun').addEventListener('click', renderAll);
 
     document.getElementById('btnSaveSet').addEventListener('click', () => {
-      st.coName = document.getElementById('setCo').value.trim();
-      st.lang = document.getElementById('setLang').value;
-      st.viewCurr = document.getElementById('setCurr').value;
-      st.proxy = document.getElementById('setProxy').value.trim();
-      saveSt();
+      state.coName = document.getElementById('setCo').value.trim();
+      state.lang = document.getElementById('setLang').value;
+      state.viewCurr = document.getElementById('setCurr').value;
+      state.proxy = document.getElementById('setProxy').value.trim();
+      persist();
       applyLang();
     });
 
     document.getElementById('btnReset').addEventListener('click', () => {
-      localStorage.removeItem(KEY);
-      st = initState();
+      try { localStorage.removeItem(STORE_KEY); } catch {}
+      state = defaultState();
+      syncScreenMode();
       applyLang();
     });
 
     document.getElementById('btnCsv').addEventListener('click', () => {
-      const m = calcAll();
+      const m = compute();
       const rows = [
         ['Metric', 'DZD', 'View'],
-        ['Total Cash', m.totalCash.toFixed(2), fmtMoney(m.totalCash)],
-        ['Required Cash', m.reqCash.toFixed(2), fmtMoney(m.reqCash)],
-        ['Excess Cash', m.excess.toFixed(2), fmtMoney(m.excess)],
-        ['Cash Shortage', m.shortage.toFixed(2), fmtMoney(m.shortage)]
+        ['Total Cash', m.totalCash.toFixed(2), fmtCurr(m.totalCash)],
+        ['Required Cash', m.reqCash.toFixed(2), fmtCurr(m.reqCash)],
+        ['Excess Cash', m.excess.toFixed(2), fmtCurr(m.excess)],
+        ['Cash Shortage', m.shortage.toFixed(2), fmtCurr(m.shortage)]
       ];
       const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `report-${st.lang}.csv`;
+      a.download = `report-${state.lang}.csv`;
       a.click();
       URL.revokeObjectURL(url);
     });
 
     document.getElementById('btnPdf').addEventListener('click', () => window.print());
 
+    syncScreenMode();
     applyLang();
   </script>
 </body>
