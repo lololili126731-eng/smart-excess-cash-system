@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f4c5c" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='110' fill='%230f4c5c'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-weight='bold' font-size='155'%3EDZD%3C/text%3E%3C/svg%3E" />
   <title>Smart Excess Cash Detection System</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,7 +44,6 @@
     body.ltr { font-family: 'Inter', 'Cairo', sans-serif; }
     body.app-open { padding-bottom: 84px; }
 
-    /* واجهة البداية / الدخول */
     .splash-screen {
       min-height: 100vh;
       display: flex;
@@ -85,7 +86,6 @@
       color: var(--muted);
     }
 
-    /* التطبيق الرئيسي بعد الدخول */
     #mainApp { display: none; }
     body.app-open #mainApp { display: block; }
     body.app-open #splashScreen { display: none; }
@@ -271,7 +271,6 @@
       margin-top: 10px;
     }
 
-    /* شريط سفلي بـ 13 أيقونة متقاربة ومريحة */
     .dock-bar {
       position: fixed;
       bottom: 0;
@@ -324,7 +323,6 @@
   </style>
 </head>
 <body>
-  <!-- واجهة البداية / الدخول أولاً -->
   <section id="splashScreen" class="splash-screen">
     <div class="splash-card">
       <div class="splash-badge">DZD · PWA</div>
@@ -354,7 +352,6 @@
     </div>
   </section>
 
-  <!-- التطبيق الرئيسي -->
   <div id="mainApp">
     <header>
       <div class="brand-row">
@@ -373,7 +370,6 @@
     </header>
 
     <div class="wrap">
-      <!-- 1. DASHBOARD -->
       <section id="page-dashboard" class="page active">
         <div class="grid-4">
           <div class="card">
@@ -421,7 +417,6 @@
         </div>
       </section>
 
-      <!-- 2. ACCOUNTS -->
       <section id="page-accounts" class="page">
         <div class="card">
           <div class="card-head"><span data-i18n="addAccH"></span></div>
@@ -435,7 +430,6 @@
         </div>
       </section>
 
-      <!-- 3. OBLIGATIONS -->
       <section id="page-obligations" class="page">
         <div class="card">
           <div class="card-head"><span data-i18n="oblH"></span></div>
@@ -450,7 +444,6 @@
         </div>
       </section>
 
-      <!-- 4. CURRENCIES -->
       <section id="page-currencies" class="page">
         <div class="card">
           <div class="card-head"><span data-i18n="fxH"></span></div>
@@ -477,7 +470,6 @@
         </div>
       </section>
 
-      <!-- 5. CALCULATOR -->
       <section id="page-calculator" class="page">
         <div class="grid-2">
           <div class="card">
@@ -507,7 +499,6 @@
         </div>
       </section>
 
-      <!-- 6. RULES & LAW DEDUCTION -->
       <section id="page-rules" class="page">
         <div class="card">
           <div class="card-head"><span data-i18n="rulesH"></span></div>
@@ -522,7 +513,6 @@
         </div>
       </section>
 
-      <!-- 7. INSIGHTS -->
       <section id="page-insights" class="page">
         <div class="card">
           <div class="card-head"><span data-i18n="insH"></span></div>
@@ -530,7 +520,6 @@
         </div>
       </section>
 
-      <!-- 8. ASSISTANT -->
       <section id="page-assistant" class="page">
         <div class="card">
           <div class="card-head">
@@ -547,7 +536,6 @@
         </div>
       </section>
 
-      <!-- 9. REPORTS -->
       <section id="page-reports" class="page">
         <div class="card">
           <div class="card-head"><span data-i18n="repH"></span></div>
@@ -559,7 +547,6 @@
         </div>
       </section>
 
-      <!-- 10. FORECAST -->
       <section id="page-forecast" class="page">
         <div class="card">
           <div class="card-head"><span data-i18n="fcH"></span></div>
@@ -572,7 +559,6 @@
         </div>
       </section>
 
-      <!-- 11. EXPENSES -->
       <section id="page-expenses" class="page">
         <div class="card">
           <div class="card-head"><span data-i18n="expH"></span></div>
@@ -586,7 +572,6 @@
         </div>
       </section>
 
-      <!-- 12. RESERVE -->
       <section id="page-reserve" class="page">
         <div class="card">
           <div class="card-head"><span data-i18n="resH"></span></div>
@@ -598,7 +583,6 @@
         </div>
       </section>
 
-      <!-- 13. SETTINGS -->
       <section id="page-settings" class="page">
         <div class="card">
           <div class="card-head"><span data-i18n="setH"></span></div>
@@ -624,7 +608,6 @@
       </section>
     </div>
 
-    <!-- 13 BOTTOM ICONS -->
     <nav class="dock-bar no-print">
       <button type="button" class="dock-btn active" data-tab="dashboard"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></svg><span data-i18n="b1"></span></button>
       <button type="button" class="dock-btn" data-tab="accounts"><svg viewBox="0 0 24 24"><path d="M3 10h18M5 10v8M12 10v8M19 10v8M2 18h20M12 3l10 5H2z"/></svg><span data-i18n="b2"></span></button>
@@ -1148,7 +1131,6 @@
       runConv();
       renderRules(m);
 
-      // Forecast
       const rG = (parseFloat(document.getElementById('fcR').value) || 0) / 100;
       const eG = (parseFloat(document.getElementById('fcE').value) || 0) / 100;
       let fCash = m.totalCash;
@@ -1164,7 +1146,6 @@
       }
       document.getElementById('fcBox').innerHTML = fcHtml;
 
-      // Expenses
       document.getElementById('expList').innerHTML = (state.expItems || []).map(it => {
         const df = (Number(it.cVal) || 0) - (Number(it.pVal) || 0);
         return `
@@ -1175,7 +1156,6 @@
         `;
       }).join('');
 
-      // Reserve
       const tPct = parseFloat(document.getElementById('resPct').value) || 30;
       const rec = m.upcoming * (tPct / 100);
       document.getElementById('resBox').innerHTML = `
@@ -1183,7 +1163,6 @@
         <div><strong>الاحتياطي الحالي:</strong> ${fmtCurr(m.reserve)}</div>
       `;
 
-      // Reports
       document.getElementById('repBox').innerHTML = `
         <div><strong>${t.kTotal}:</strong> ${fmtCurr(m.totalCash)}</div>
         <div><strong>${t.kReq}:</strong> ${fmtCurr(m.reqCash)}</div>
@@ -1197,7 +1176,6 @@
       renderChat();
     }
 
-    // Splash events
     document.getElementById('splashLang').addEventListener('change', e => {
       state.lang = e.target.value;
       persist();
@@ -1221,7 +1199,6 @@
       syncScreenMode();
     });
 
-    // Bottom 13 buttons
     document.querySelectorAll('.dock-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.dock-btn').forEach(x => x.classList.remove('active'));
@@ -1400,6 +1377,12 @@
     });
 
     document.getElementById('btnPdf').addEventListener('click', () => window.print());
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
 
     syncScreenMode();
     applyLang();
