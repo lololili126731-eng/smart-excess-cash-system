@@ -2,9 +2,9 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <meta name="theme-color" content="#0f172a" />
-  <title>نظام الكشف الذكي عن السيولة الفائضة | Smart Excess Cash System</title>
+  <title>نظام الكشف الذكي عن السيولة الفائضة | Smart Excess Cash</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -36,7 +36,8 @@
       font-family: 'Cairo', 'Inter', sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.55;
+      padding-bottom: 92px; /* مساحة للشريط السفلي */
     }
 
     body.ltr {
@@ -46,65 +47,65 @@
     header {
       background: var(--primary);
       color: #fff;
-      padding: 16px 24px;
+      padding: 14px 18px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 10px;
       box-shadow: 0 2px 12px rgba(15, 23, 42, 0.16);
       position: sticky;
       top: 0;
-      z-index: 30;
+      z-index: 40;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .brand-badge {
-      width: 42px;
-      height: 42px;
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
       background: var(--accent);
       display: grid;
       place-items: center;
       font-weight: 800;
-      font-size: 1.1rem;
+      font-size: 0.95rem;
     }
 
     .brand h1 {
       margin: 0;
-      font-size: 1.15rem;
+      font-size: 1.02rem;
       font-weight: 800;
     }
 
     .brand small {
       color: #cbd5e1;
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       display: block;
     }
 
     .header-controls {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     select, input, textarea, button {
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
 
     select, input, textarea {
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 9px 12px;
+      padding: 9px 11px;
       background: var(--surface);
       color: var(--text);
+      width: 100%;
     }
 
     header select {
@@ -112,18 +113,20 @@
       color: #fff;
       border-color: #334155;
       font-weight: 600;
+      width: auto;
+      padding: 7px 10px;
     }
 
     button {
       border: none;
       border-radius: 10px;
-      padding: 9px 15px;
+      padding: 9px 14px;
       cursor: pointer;
       font-weight: 700;
       transition: transform 0.12s ease, opacity 0.15s ease;
     }
 
-    button:active { transform: scale(0.98); }
+    button:active { transform: scale(0.97); }
     button:hover { opacity: 0.92; }
 
     .btn-primary { background: var(--accent); color: #fff; }
@@ -132,30 +135,59 @@
     .btn-danger { background: var(--danger); color: #fff; }
 
     .container {
-      max-width: 1280px;
-      margin: 24px auto;
-      padding: 0 18px 48px;
+      max-width: 1200px;
+      margin: 18px auto;
+      padding: 0 14px 20px;
     }
 
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 22px;
-    }
-
-    .tab-btn {
+    /* شريط التنقل السفلي بـ 10 أيقونات */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      inset-inline: 0;
       background: var(--surface);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 10px 16px;
-      border-radius: 12px;
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.08);
+      z-index: 50;
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 6px 8px;
+      gap: 4px;
     }
 
-    .tab-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
+    .bottom-nav::-webkit-scrollbar { display: none; }
+
+    .nav-item {
+      flex: 1 0 74px;
+      min-width: 72px;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 4px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .nav-item svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .nav-item.active {
+      background: var(--accent-soft);
+      color: var(--accent);
     }
 
     .page { display: none; }
@@ -163,28 +195,29 @@
 
     .grid-4 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 16px;
-      margin-bottom: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
     }
 
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 18px;
-      margin-bottom: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px;
+      padding: 16px;
       box-shadow: var(--shadow);
+      margin-bottom: 16px;
     }
 
     .card-title {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 700;
       color: var(--muted);
       margin: 0 0 8px;
@@ -195,21 +228,21 @@
     }
 
     .kpi-value {
-      font-size: 1.5rem;
+      font-size: 1.38rem;
       font-weight: 800;
       margin: 4px 0;
     }
 
     .kpi-sub {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--muted);
     }
 
     .badge {
       display: inline-block;
-      padding: 3px 9px;
+      padding: 3px 8px;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
     }
 
@@ -218,17 +251,19 @@
     .badge-bad { background: var(--danger-soft); color: var(--danger); }
     .badge-info { background: var(--accent-soft); color: var(--accent); }
 
+    .table-wrap { overflow-x: auto; }
+
     table {
       width: 100%;
       border-collapse: collapse;
-      margin-top: 10px;
+      margin-top: 8px;
     }
 
     th, td {
-      padding: 11px 10px;
+      padding: 10px 8px;
       border-bottom: 1px solid var(--border);
       text-align: start;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
     }
 
     th {
@@ -239,15 +274,24 @@
 
     .form-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 12px;
-      margin-bottom: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+      align-items: end;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
     }
 
     .insight-item {
       border-inline-start: 4px solid var(--accent);
       background: var(--surface-alt);
-      padding: 12px 14px;
+      padding: 11px 13px;
       border-radius: 10px;
       margin-bottom: 10px;
     }
@@ -257,23 +301,23 @@
     .insight-item.ok { border-inline-start-color: var(--success); }
 
     .chat-box {
-      height: 360px;
+      height: 320px;
       overflow-y: auto;
       background: var(--surface-alt);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .msg {
-      max-width: 82%;
-      padding: 11px 14px;
+      max-width: 84%;
+      padding: 10px 13px;
       border-radius: 12px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       white-space: pre-line;
     }
 
@@ -293,25 +337,25 @@
     .chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
+      gap: 6px;
+      margin-bottom: 10px;
     }
 
     .chip {
       background: var(--surface-alt);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.82rem;
+      padding: 5px 11px;
+      font-size: 0.78rem;
       cursor: pointer;
     }
 
     .bars {
       display: flex;
       align-items: flex-end;
-      gap: 14px;
-      height: 180px;
-      padding-top: 20px;
+      gap: 12px;
+      height: 165px;
+      padding-top: 18px;
     }
 
     .bar-col {
@@ -319,32 +363,40 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       height: 100%;
       justify-content: flex-end;
     }
 
     .bar {
       width: 100%;
-      max-width: 54px;
+      max-width: 48px;
       background: var(--accent);
       border-radius: 8px 8px 0 0;
       min-height: 6px;
+    }
+
+    .calc-result-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 10px;
     }
 
     .notice {
       background: #fffbeb;
       border: 1px solid #fde68a;
       color: #92400e;
-      padding: 12px 14px;
+      padding: 11px 13px;
       border-radius: 10px;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       margin-top: 12px;
     }
 
     @media print {
-      header, .tabs, .no-print { display: none !important; }
-      body { background: #fff; }
+      header, .bottom-nav, .no-print { display: none !important; }
+      body { background: #fff; padding-bottom: 0; }
       .page { display: block !important; }
       .card { box-shadow: none; break-inside: avoid; }
     }
@@ -355,32 +407,22 @@
     <div class="brand">
       <div class="brand-badge">DZD</div>
       <div>
-        <h1 data-i18n="appTitle"></h1>
+        <h1 id="headerCompanyTitle" data-i18n="appTitle"></h1>
         <small data-i18n="appSubtitle"></small>
       </div>
     </div>
 
     <div class="header-controls">
-      <select id="langSelect" aria-label="Language Selector">
-        <option value="ar">العربية (AR)</option>
-        <option value="fr">Français (FR)</option>
-        <option value="en">English (EN)</option>
+      <select id="langSelect" aria-label="Language">
+        <option value="ar">العربية</option>
+        <option value="fr">Français</option>
+        <option value="en">English</option>
       </select>
-
-      <select id="viewCurrencySelect" aria-label="Display Currency Selector"></select>
+      <select id="viewCurrencySelect" aria-label="Currency"></select>
     </div>
   </header>
 
   <div class="container">
-    <nav class="tabs no-print">
-      <button class="tab-btn active" data-tab="dashboard" data-i18n="tabDashboard"></button>
-      <button class="tab-btn" data-tab="accounts" data-i18n="tabAccounts"></button>
-      <button class="tab-btn" data-tab="currencies" data-i18n="tabCurrencies"></button>
-      <button class="tab-btn" data-tab="insights" data-i18n="tabInsights"></button>
-      <button class="tab-btn" data-tab="assistant" data-i18n="tabAssistant"></button>
-      <button class="tab-btn" data-tab="reports" data-i18n="tabReports"></button>
-    </nav>
-
     <!-- 1. DASHBOARD -->
     <section id="page-dashboard" class="page active">
       <div class="grid-4">
@@ -429,69 +471,111 @@
       </div>
     </section>
 
-    <!-- 2. ACCOUNTS & OBLIGATIONS -->
+    <!-- 2. ACCOUNTS -->
     <section id="page-accounts" class="page">
       <div class="card">
         <h3 data-i18n="addAccountTitle"></h3>
         <div class="form-row">
-          <input type="text" id="accName" data-i18n-placeholder="accNamePh" />
-          <input type="number" step="0.01" id="accBalance" data-i18n-placeholder="accBalancePh" />
-          <select id="accCurrency"></select>
-          <button class="btn-primary" id="btnAddAccount" data-i18n="btnAddAccount"></button>
+          <div>
+            <label class="field-label" data-i18n="colAccount"></label>
+            <input type="text" id="accName" data-i18n-placeholder="accNamePh" />
+          </div>
+          <div>
+            <label class="field-label" data-i18n="colOriginalAmount"></label>
+            <input type="number" step="0.01" id="accBalance" data-i18n-placeholder="accBalancePh" />
+          </div>
+          <div>
+            <label class="field-label" data-i18n="colCurrency"></label>
+            <select id="accCurrency"></select>
+          </div>
+          <div>
+            <button class="btn-primary" style="width:100%;" id="btnAddAccount" data-i18n="btnAddAccount"></button>
+          </div>
         </div>
-        <table>
-          <thead>
-            <tr>
-              <th data-i18n="colAccount"></th>
-              <th data-i18n="colOriginalAmount"></th>
-              <th data-i18n="colRateAndDate"></th>
-              <th data-i18n="colDzdAmount"></th>
-              <th data-i18n="colActions"></th>
-            </tr>
-          </thead>
-          <tbody id="accountsTableBody"></tbody>
-        </table>
-      </div>
-
-      <div class="card" style="margin-top:18px;">
-        <h3 data-i18n="obligationsTitle"></h3>
-        <div class="form-row">
-          <input type="text" id="oblName" data-i18n-placeholder="oblNamePh" />
-          <input type="number" step="0.01" id="oblAmountDzd" data-i18n-placeholder="oblAmountDzdPh" />
-          <input type="number" step="0.01" id="oblReserveDzd" data-i18n-placeholder="oblReserveDzdPh" />
-          <button class="btn-dark" id="btnUpdateObligations" data-i18n="btnSave"></button>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="colAccount"></th>
+                <th data-i18n="colOriginalAmount"></th>
+                <th data-i18n="colRateAndDate"></th>
+                <th data-i18n="colDzdAmount"></th>
+                <th data-i18n="colActions"></th>
+              </tr>
+            </thead>
+            <tbody id="accountsTableBody"></tbody>
+          </table>
         </div>
-        <div id="obligationsSummary" class="kpi-sub"></div>
       </div>
     </section>
 
-    <!-- 3. CURRENCIES & EXCHANGE RATES -->
+    <!-- 3. OBLIGATIONS -->
+    <section id="page-obligations" class="page">
+      <div class="card">
+        <h3 data-i18n="obligationsTitle"></h3>
+        <div class="form-row">
+          <div>
+            <label class="field-label" data-i18n="oblNamePh"></label>
+            <input type="text" id="oblName" data-i18n-placeholder="oblNamePh" />
+          </div>
+          <div>
+            <label class="field-label" data-i18n="oblAmountDzdPh"></label>
+            <input type="number" step="0.01" id="oblAmountDzd" />
+          </div>
+          <div>
+            <label class="field-label" data-i18n="oblReserveDzdPh"></label>
+            <input type="number" step="0.01" id="oblReserveDzd" />
+          </div>
+          <div>
+            <button class="btn-dark" style="width:100%;" id="btnUpdateObligations" data-i18n="btnSave"></button>
+          </div>
+        </div>
+        <div id="obligationsSummary" class="calc-result-box"></div>
+      </div>
+    </section>
+
+    <!-- 4. CURRENCIES -->
     <section id="page-currencies" class="page">
       <div class="card">
         <h3 data-i18n="fxManagementTitle"></h3>
         <div class="form-row">
-          <select id="fxCurrencySelect"></select>
-          <input type="number" step="0.0001" id="fxRateInput" data-i18n-placeholder="fxRatePh" />
-          <input type="date" id="fxDateInput" />
-          <button class="btn-primary" id="btnSaveFx" data-i18n="btnSaveRate"></button>
-          <button class="btn-outline" id="btnFetchLiveFx" data-i18n="btnLiveFx"></button>
+          <div>
+            <label class="field-label" data-i18n="colCurrency"></label>
+            <select id="fxCurrencySelect"></select>
+          </div>
+          <div>
+            <label class="field-label" data-i18n="colRateToDzd"></label>
+            <input type="number" step="0.0001" id="fxRateInput" />
+          </div>
+          <div>
+            <label class="field-label" data-i18n="colUpdatedDate"></label>
+            <input type="date" id="fxDateInput" />
+          </div>
+          <div>
+            <button class="btn-primary" style="width:100%;" id="btnSaveFx" data-i18n="btnSaveRate"></button>
+          </div>
+          <div>
+            <button class="btn-outline" style="width:100%;" id="btnFetchLiveFx" data-i18n="btnLiveFx"></button>
+          </div>
         </div>
         <p id="fxStatusMsg" class="kpi-sub"></p>
 
-        <table>
-          <thead>
-            <tr>
-              <th data-i18n="colCurrency"></th>
-              <th data-i18n="colRateToDzd"></th>
-              <th data-i18n="colSource"></th>
-              <th data-i18n="colUpdatedDate"></th>
-            </tr>
-          </thead>
-          <tbody id="fxTableBody"></tbody>
-        </table>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="colCurrency"></th>
+                <th data-i18n="colRateToDzd"></th>
+                <th data-i18n="colSource"></th>
+                <th data-i18n="colUpdatedDate"></th>
+              </tr>
+            </thead>
+            <tbody id="fxTableBody"></tbody>
+          </table>
+        </div>
       </div>
 
-      <div class="card" style="margin-top:18px;">
+      <div class="card">
         <h3 data-i18n="addCustomCurrencyTitle"></h3>
         <div class="form-row">
           <input type="text" id="newCurrCode" maxlength="5" placeholder="QAR" />
@@ -503,7 +587,58 @@
       </div>
     </section>
 
-    <!-- 4. SMART FINANCIAL INSIGHTS -->
+    <!-- 5. SMART CALCULATOR -->
+    <section id="page-calculator" class="page">
+      <div class="grid-2">
+        <div class="card">
+          <h3 data-i18n="calcExcessTitle"></h3>
+          <div class="form-row">
+            <div>
+              <label class="field-label" data-i18n="calcAvailableCash"></label>
+              <input type="number" id="calcCashIn" />
+            </div>
+            <div>
+              <label class="field-label" data-i18n="calcMonthlyExp"></label>
+              <input type="number" id="calcExpIn" />
+            </div>
+            <div>
+              <label class="field-label" data-i18n="calcReserveDays"></label>
+              <input type="number" id="calcDaysIn" value="45" />
+            </div>
+            <div>
+              <label class="field-label" data-i18n="calcYieldRate"></label>
+              <input type="number" step="0.1" id="calcYieldIn" value="4.5" />
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn-primary" id="btnRunCalc" data-i18n="btnCalculate"></button>
+            <button class="btn-outline" id="btnLoadRealDataToCalc" data-i18n="btnUseCompanyData"></button>
+          </div>
+          <div id="calcExcessResult" class="calc-result-box"></div>
+        </div>
+
+        <div class="card">
+          <h3 data-i18n="calcFxTitle"></h3>
+          <div class="form-row">
+            <div>
+              <label class="field-label" data-i18n="calcAmount"></label>
+              <input type="number" step="0.01" id="convAmount" value="1000" />
+            </div>
+            <div>
+              <label class="field-label" data-i18n="calcFrom"></label>
+              <select id="convFrom"></select>
+            </div>
+            <div>
+              <label class="field-label" data-i18n="calcTo"></label>
+              <select id="convTo"></select>
+            </div>
+          </div>
+          <div id="convResultBox" class="calc-result-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SMART FINANCIAL INSIGHTS -->
     <section id="page-insights" class="page">
       <div class="card">
         <h3 data-i18n="insightsSectionTitle"></h3>
@@ -511,48 +646,147 @@
       </div>
     </section>
 
-    <!-- 5. AI FINANCIAL ASSISTANT -->
+    <!-- 7. AI FINANCIAL ASSISTANT -->
     <section id="page-assistant" class="page">
       <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
           <h3 style="margin:0;" data-i18n="assistantTitle"></h3>
           <button class="btn-outline" id="btnClearChat" data-i18n="btnClearChat"></button>
         </div>
 
         <div class="chips" id="suggestedChips"></div>
-
         <div id="chatBox" class="chat-box"></div>
 
-        <div style="display:flex; gap:10px;">
+        <div style="display:flex; gap:8px;">
           <input type="text" id="chatInput" style="flex:1;" data-i18n-placeholder="chatPlaceholder" />
           <button class="btn-primary" id="btnSendChat" data-i18n="btnSend"></button>
-        </div>
-
-        <div class="form-row" style="margin-top:16px;">
-          <input type="url" id="proxyEndpointInput" data-i18n-placeholder="proxyEndpointPh" />
-          <button class="btn-outline" id="btnSaveProxy" data-i18n="btnSaveProxy"></button>
         </div>
 
         <div class="notice" data-i18n="securityNotice"></div>
       </div>
     </section>
 
-    <!-- 6. REPORTS & EXPORTS -->
+    <!-- 8. REPORTS -->
     <section id="page-reports" class="page">
       <div class="card">
         <h3 data-i18n="reportsTitle"></h3>
         <p class="kpi-sub" data-i18n="reportsDesc"></p>
-        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
           <button class="btn-primary" id="btnExportCsv" data-i18n="btnExportCsv"></button>
           <button class="btn-dark" id="btnExportPdf" data-i18n="btnExportPdf"></button>
         </div>
-        <div id="reportPreview"></div>
+        <div class="table-wrap" id="reportPreview"></div>
+      </div>
+    </section>
+
+    <!-- 9. FORECAST -->
+    <section id="page-forecast" class="page">
+      <div class="card">
+        <h3 data-i18n="forecastTitle"></h3>
+        <p class="kpi-sub" data-i18n="forecastDesc"></p>
+        <div class="form-row">
+          <div>
+            <label class="field-label" data-i18n="forecastGrowthLabel"></label>
+            <input type="number" step="1" id="forecastGrowthIn" value="5" />
+          </div>
+          <div>
+            <label class="field-label" data-i18n="forecastExpGrowthLabel"></label>
+            <input type="number" step="1" id="forecastExpIn" value="2" />
+          </div>
+          <div>
+            <button class="btn-primary" style="width:100%;" id="btnRunForecast" data-i18n="btnCalculate"></button>
+          </div>
+        </div>
+        <div class="table-wrap" id="forecastTableWrap"></div>
+      </div>
+    </section>
+
+    <!-- 10. SETTINGS -->
+    <section id="page-settings" class="page">
+      <div class="card">
+        <h3 data-i18n="settingsTitle"></h3>
+        <div class="form-row">
+          <div>
+            <label class="field-label" data-i18n="companyNameLabel"></label>
+            <input type="text" id="setCompanyName" />
+          </div>
+          <div>
+            <label class="field-label" data-i18n="defaultLangLabel"></label>
+            <select id="setLang">
+              <option value="ar">العربية (AR)</option>
+              <option value="fr">Français (FR)</option>
+              <option value="en">English (EN)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" data-i18n="defaultCurrLabel"></label>
+            <select id="setCurrency"></select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div>
+            <label class="field-label" data-i18n="proxyEndpointPh"></label>
+            <input type="url" id="proxyEndpointInput" data-i18n-placeholder="proxyEndpointPh" />
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:10px;">
+          <button class="btn-primary" id="btnSaveSettings" data-i18n="btnSave"></button>
+          <button class="btn-danger" id="btnResetDemo" data-i18n="btnResetData"></button>
+        </div>
+
+        <div class="notice" data-i18n="securityNotice"></div>
       </div>
     </section>
   </div>
 
+  <!-- BOTTOM NAVIGATION WITH 10 ICONS -->
+  <nav class="bottom-nav no-print" aria-label="Primary Navigation">
+    <button class="nav-item active" data-tab="dashboard">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+      <span data-i18n="nav1"></span>
+    </button>
+    <button class="nav-item" data-tab="accounts">
+      <svg viewBox="0 0 24 24"><path d="M3 10h18M5 10v8M9 10v8M15 10v8M19 10v8M2 18h20M12 3l10 5H2z"/></svg>
+      <span data-i18n="nav2"></span>
+    </button>
+    <button class="nav-item" data-tab="obligations">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h4M8 18h7"/></svg>
+      <span data-i18n="nav3"></span>
+    </button>
+    <button class="nav-item" data-tab="currencies">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.5 9a2.5 2.5 0 0 0-5 0c0 3 5 2 5 5a2.5 2.5 0 0 1-5 0M12 6v12"/></svg>
+      <span data-i18n="nav4"></span>
+    </button>
+    <button class="nav-item" data-tab="calculator">
+      <svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><rect x="8" y="6" width="8" height="4" rx="1"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg>
+      <span data-i18n="nav5"></span>
+    </button>
+    <button class="nav-item" data-tab="insights">
+      <svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.3 1 2.3h6c0-1 .3-1.7 1-2.3A7 7 0 0 0 12 2z"/></svg>
+      <span data-i18n="nav6"></span>
+    </button>
+    <button class="nav-item" data-tab="assistant">
+      <svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="3"/><path d="M12 2v6M8 13h.01M16 13h.01M9 17h6"/></svg>
+      <span data-i18n="nav7"></span>
+    </button>
+    <button class="nav-item" data-tab="reports">
+      <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+      <span data-i18n="nav8"></span>
+    </button>
+    <button class="nav-item" data-tab="forecast">
+      <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 4 3 5-6"/></svg>
+      <span data-i18n="nav9"></span>
+    </button>
+    <button class="nav-item" data-tab="settings">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.09a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span data-i18n="nav10"></span>
+    </button>
+  </nav>
+
   <script>
-    const STORAGE_KEY = 'smart_excess_cash_state_v1';
+    const STORAGE_KEY = 'smart_excess_cash_state_v2';
 
     const DEFAULT_CURRENCIES = {
       DZD: { code: 'DZD', name: { ar: 'دينار جزائري', fr: 'Dinar algérien', en: 'Algerian Dinar' }, symbol: 'د.ج', rateToDzd: 1, source: 'system', updatedAt: '2026-12-14' },
@@ -570,13 +804,17 @@
     const TRANSLATIONS = {
       ar: {
         appTitle: 'نظام الكشف الذكي عن السيولة الفائضة',
-        appSubtitle: 'تطبيق مالي مؤسسي متعدد اللغات والعملات مع مساعد ذكي',
-        tabDashboard: 'اللوحة الرئيسية',
-        tabAccounts: 'الحسابات والالتزامات',
-        tabCurrencies: 'العملات وأسعار الصرف',
-        tabInsights: 'الرؤى المالية الذكية',
-        tabAssistant: 'المساعد المالي AI',
-        tabReports: 'التقارير والتصدير',
+        appSubtitle: 'منصة مالية مؤسسية متعددة اللغات والعملات',
+        nav1: 'الرئيسية',
+        nav2: 'الحسابات',
+        nav3: 'الالتزامات',
+        nav4: 'العملات',
+        nav5: 'الحاسبة',
+        nav6: 'الرؤى',
+        nav7: 'المساعد AI',
+        nav8: 'التقارير',
+        nav9: 'التوقعات',
+        nav10: 'الإعدادات',
         totalCashDzd: 'إجمالي السيولة (DZD)',
         requiredCashDzd: 'السيولة المطلوبة (DZD)',
         excessCashDzd: 'السيولة الفائضة (DZD)',
@@ -597,15 +835,15 @@
         colRateAndDate: 'سعر الصرف والتحديث',
         colDzdAmount: 'المقابل بـ DZD',
         colActions: 'إجراءات',
-        obligationsTitle: 'الالتزامات القادمة والاحتياطي النقدي المطلوب (بالدينار DZD)',
-        oblNamePh: 'بيان الالتزامات (مثال: رواتب وموردون ديسمبر)',
+        obligationsTitle: 'الالتزامات القادمة والاحتياطي النقدي المطلوب (DZD)',
+        oblNamePh: 'بيان الالتزامات',
         oblAmountDzdPh: 'المصاريف والالتزامات القادمة (DZD)',
         oblReserveDzdPh: 'الاحتياطي النقدي الواجب إبقاؤه (DZD)',
-        btnSave: 'حفظ التحديث',
+        btnSave: 'حفظ التغييرات',
         fxManagementTitle: 'إدارة أسعار الصرف مقابل الدينار الجزائري (DZD)',
         fxRatePh: 'قيمة 1 وحدة عملة بالدينار DZD',
         btnSaveRate: 'حفظ السعر اليدوي',
-        btnLiveFx: 'تحديث عبر API (اختياري)',
+        btnLiveFx: 'تحديث API (اختياري)',
         colCurrency: 'العملة',
         colRateToDzd: 'السعر إلى DZD',
         colSource: 'المصدر',
@@ -613,18 +851,37 @@
         addCustomCurrencyTitle: 'إضافة عملة جديدة',
         newCurrNamePh: 'اسم العملة',
         btnAddCurrency: 'إضافة عملة',
-        insightsSectionTitle: 'تحليلات ورؤى مالية ذكية',
+        calcExcessTitle: 'الحاسبة المالية الذكية (السيولة الفائضة والعائد)',
+        calcAvailableCash: 'السيولة المتاحة (DZD)',
+        calcMonthlyExp: 'المصروفات الشهرية (DZD)',
+        calcReserveDays: 'أيام الاحتياطي الآمن',
+        calcYieldRate: 'عائد استثمار الفائض السنوي (%)',
+        btnCalculate: 'احسب الآن',
+        btnUseCompanyData: 'جلب بيانات الشركة الحالية',
+        calcFxTitle: 'محوّل العملات الفوري',
+        calcAmount: 'المبلغ',
+        calcFrom: 'من عملة',
+        calcTo: 'إلى عملة',
+        insightsSectionTitle: 'الرؤى المالية الذكية (Smart Financial Insights)',
         assistantTitle: 'المساعد المالي الذكي (AI Financial Assistant)',
         btnClearChat: 'مسح المحادثة',
-        chatPlaceholder: 'اسأل عن السيولة الفائضة، السيولة، المصروفات، المقارنة الشهرية...',
+        chatPlaceholder: 'اسأل عن السيولة الفائضة، السيولة، المصروفات...',
         btnSend: 'إرسال',
-        proxyEndpointPh: 'رابط وسيط خلفي آمن لـ Gemini (مثال: /api/gemini-chat)',
-        btnSaveProxy: 'حفظ الوسيط',
-        securityNotice: 'تنبيه أمني: لا تضع مفاتيح API مطلقاً في كود الواجهة الأمامية أو مستودعات GitHub العامة. استضافة GitHub Pages ثابتة ولا يمكنها وحدها إخفاء أسرار API بشكل آمن؛ يُستخدم وسيط خلفي (Backend Proxy) بمتغيرات البيئة لربط Gemini، وفي غيابه يعمل النظام تلقائياً بالوضع التجريبي المبني على أرقامك الفعلية دون اختلاق بيانات.',
+        securityNotice: 'تنبيه أمني: لا تضع مفاتيح API مطلقاً في الواجهة الأمامية أو مستودعات GitHub العامة. GitHub Pages استضافة ثابتة ولا تحمي المفاتيح السرية؛ استخدم وسيطاً خلفياً (Backend Proxy) بمتغيرات البيئة لربط Gemini، أو اعتمد على الوضع التجريبي المبني على أرقامك الفعلية.',
         reportsTitle: 'التقارير المالية (PDF / CSV)',
-        reportsDesc: 'توليد تقارير باللغة والعملة المختارتين مع احترام اتجاه النص العربي والخطوط.',
-        btnExportCsv: 'تصدير تقرير CSV',
-        btnExportPdf: 'تصدير / طباعة تقرير PDF (RTL)',
+        reportsDesc: 'تصدير التقارير باللغة والعملة المختارة مع دعم اتجاه RTL للعربية.',
+        btnExportCsv: 'تصدير CSV',
+        btnExportPdf: 'تصدير / طباعة PDF',
+        forecastTitle: 'توقعات السيولة لـ 6 أشهر قادمة',
+        forecastDesc: 'محاكاة تطور السيولة والفائض بناءً على معدل نمو الإيرادات والمصروفات.',
+        forecastGrowthLabel: 'نمو الإيرادات الشهري (%)',
+        forecastExpGrowthLabel: 'نمو المصروفات الشهري (%)',
+        settingsTitle: 'إعدادات النظام والشركة',
+        companyNameLabel: 'اسم الشركة / المؤسسة',
+        defaultLangLabel: 'اللغة الافتراضية',
+        defaultCurrLabel: 'عملة العرض الافتراضية',
+        proxyEndpointPh: 'رابط الوسيط الخلفي الآمن لـ Gemini (اختياري)',
+        btnResetData: 'إعادة ضبط البيانات التجريبية',
         manualTag: 'يدوي (Manual)',
         systemTag: 'أساسي',
         liveTag: 'مباشر API',
@@ -637,20 +894,22 @@
           'هل يوجد احتمال عجز نقدي؟',
           'قارن هذا الشهر بالشهر الماضي',
           'اشرح لوحة المؤشرات المالية',
-          'أي المصروفات آخذة في الارتفاع؟',
-          'كم يجب أن أحتفظ كاحتياطي نقدي؟',
-          'أعطني ملخصاً للأداء المالي'
+          'كم يجب أن أحتفظ كاحتياطي نقدي؟'
         ]
       },
       fr: {
         appTitle: 'Système Intelligent de Détection des Excédents de Trésorerie',
-        appSubtitle: 'Application financière multilingue, multi-devises avec assistant IA',
-        tabDashboard: 'Tableau de bord',
-        tabAccounts: 'Comptes & Obligations',
-        tabCurrencies: 'Devises & Taux de change',
-        tabInsights: 'Analyses financières intelligentes',
-        tabAssistant: 'Assistant Financier IA',
-        tabReports: 'Rapports & Exports',
+        appSubtitle: 'Plateforme financière multilingue & multi-devises',
+        nav1: 'Accueil',
+        nav2: 'Comptes',
+        nav3: 'Obligations',
+        nav4: 'Devises',
+        nav5: 'Calculatrice',
+        nav6: 'Insights',
+        nav7: 'Assistant IA',
+        nav8: 'Rapports',
+        nav9: 'Prévisions',
+        nav10: 'Paramètres',
         totalCashDzd: 'Trésorerie totale (DZD)',
         requiredCashDzd: 'Trésorerie requise (DZD)',
         excessCashDzd: 'Excédent de trésorerie (DZD)',
@@ -660,71 +919,88 @@
         shortageBadge: 'Déficit',
         currencyDistribution: 'Répartition par devise (convertie en DZD)',
         monthlyCashTrends: 'Évolution mensuelle (Millions DZD)',
-        aiSummaryTitle: 'Résumé financier (basé sur vos données réelles)',
+        aiSummaryTitle: 'Résumé financier (données réelles)',
         financialAlertsTitle: 'Alertes financières',
         addAccountTitle: 'Ajouter un compte bancaire / caisse',
-        accNamePh: 'Nom du compte (ex. Compte principal BADR)',
+        accNamePh: 'Nom du compte (ex. Compte BADR)',
         accBalancePh: 'Solde en devise d’origine',
-        btnAddAccount: 'Ajouter le compte',
+        btnAddAccount: 'Ajouter',
         colAccount: 'Compte',
         colOriginalAmount: 'Montant d’origine',
-        colRateAndDate: 'Taux & Mise à jour',
+        colRateAndDate: 'Taux & Date',
         colDzdAmount: 'Équivalent DZD',
         colActions: 'Actions',
-        obligationsTitle: 'Obligations à venir & Réserve de sécurité (en DZD)',
-        oblNamePh: 'Libellé (ex. Paie et fournisseurs)',
-        oblAmountDzdPh: 'Dépenses & obligations à venir (DZD)',
-        oblReserveDzdPh: 'Réserve minimale à conserver (DZD)',
+        obligationsTitle: 'Obligations à venir & Réserve de sécurité (DZD)',
+        oblNamePh: 'Libellé des obligations',
+        oblAmountDzdPh: 'Dépenses à venir (DZD)',
+        oblReserveDzdPh: 'Réserve minimale (DZD)',
         btnSave: 'Enregistrer',
-        fxManagementTitle: 'Gestion des taux de change vers le Dinar algérien (DZD)',
+        fxManagementTitle: 'Taux de change vers le Dinar algérien (DZD)',
         fxRatePh: 'Valeur de 1 unité en DZD',
-        btnSaveRate: 'Enregistrer taux manuel',
-        btnLiveFx: 'Actualiser API (optionnel)',
+        btnSaveRate: 'Enregistrer taux',
+        btnLiveFx: 'API Live (optionnel)',
         colCurrency: 'Devise',
         colRateToDzd: 'Taux vers DZD',
         colSource: 'Source',
-        colUpdatedDate: 'Date de mise à jour',
-        addCustomCurrencyTitle: 'Ajouter une nouvelle devise',
+        colUpdatedDate: 'Date MAJ',
+        addCustomCurrencyTitle: 'Ajouter une devise',
         newCurrNamePh: 'Nom de la devise',
-        btnAddCurrency: 'Ajouter devise',
+        btnAddCurrency: 'Ajouter',
+        calcExcessTitle: 'Calculatrice financière intelligente',
+        calcAvailableCash: 'Trésorerie disponible (DZD)',
+        calcMonthlyExp: 'Dépenses mensuelles (DZD)',
+        calcReserveDays: 'Jours de réserve',
+        calcYieldRate: 'Rendement annuel placement (%)',
+        btnCalculate: 'Calculer',
+        btnUseCompanyData: 'Charger données réelles',
+        calcFxTitle: 'Convertisseur de devises',
+        calcAmount: 'Montant',
+        calcFrom: 'De',
+        calcTo: 'Vers',
         insightsSectionTitle: 'Insights financiers intelligents',
-        assistantTitle: 'Assistant Financier IA (AI Financial Assistant)',
-        btnClearChat: 'Effacer la discussion',
-        chatPlaceholder: 'Posez une question sur l’excédent, la liquidité, les dépenses...',
+        assistantTitle: 'Assistant Financier IA',
+        btnClearChat: 'Effacer',
+        chatPlaceholder: 'Posez une question sur la trésorerie...',
         btnSend: 'Envoyer',
-        proxyEndpointPh: 'URL proxy backend sécurisé Gemini (ex. /api/gemini-chat)',
-        btnSaveProxy: 'Enregistrer proxy',
-        securityNotice: 'Sécurité : ne placez jamais de clés API dans le JavaScript frontend ou un dépôt GitHub public. GitHub Pages est un hébergement statique et ne peut pas protéger seul des clés secrètes ; utilisez un proxy backend avec variables d’environnement pour Gemini, ou le mode démo basé sur vos données réelles sans inventer de chiffres.',
+        securityNotice: 'Sécurité : ne placez jamais de clés API dans le code frontend ou GitHub public. GitHub Pages est statique et ne protège pas les secrets ; utilisez un proxy backend avec variables d’environnement pour Gemini.',
         reportsTitle: 'Rapports financiers (PDF / CSV)',
         reportsDesc: 'Exportez dans la langue et la devise sélectionnées.',
         btnExportCsv: 'Exporter CSV',
-        btnExportPdf: 'Exporter / Imprimer PDF',
-        manualTag: 'Manuel (Manual)',
+        btnExportPdf: 'Exporter PDF',
+        forecastTitle: 'Prévisions de trésorerie sur 6 mois',
+        forecastDesc: 'Simulation selon la croissance des revenus et dépenses.',
+        forecastGrowthLabel: 'Croissance revenus (%)',
+        forecastExpGrowthLabel: 'Croissance dépenses (%)',
+        settingsTitle: 'Paramètres du système',
+        companyNameLabel: 'Nom de l’entreprise',
+        defaultLangLabel: 'Langue par défaut',
+        defaultCurrLabel: 'Devise d’affichage',
+        proxyEndpointPh: 'URL proxy backend Gemini (optionnel)',
+        btnResetData: 'Réinitialiser données démo',
+        manualTag: 'Manuel',
         systemTag: 'Base',
-        liveTag: 'API Direct',
+        liveTag: 'API Live',
         deleteBtn: 'Supprimer',
         suggestedQuestions: [
-          'Quel est l’excédent de trésorerie de l’entreprise ?',
-          'Pourquoi avons-nous un excédent de trésorerie ?',
-          'Quelle est notre situation de liquidité actuelle ?',
+          'Quel est l’excédent de trésorerie ?',
+          'Quelle est notre situation de liquidité ?',
           'Les dépenses à venir sont-elles couvertes ?',
-          'Y a-t-il un risque de manque de liquidités ?',
-          'Comparez ce mois avec le mois dernier',
-          'Expliquez mon tableau de bord financier',
-          'Quelles dépenses augmentent ?',
-          'Quelle réserve de trésorerie faut-il conserver ?',
-          'Donnez un résumé de la performance financière'
+          'Comparez ce mois avec le mois dernier'
         ]
       },
       en: {
         appTitle: 'Smart Excess Cash Detection System',
-        appSubtitle: 'Enterprise multilingual, multi-currency financial PWA with AI assistant',
-        tabDashboard: 'Dashboard',
-        tabAccounts: 'Accounts & Obligations',
-        tabCurrencies: 'Currencies & FX Rates',
-        tabInsights: 'Smart Financial Insights',
-        tabAssistant: 'AI Financial Assistant',
-        tabReports: 'Reports & Exports',
+        appSubtitle: 'Enterprise multilingual & multi-currency financial PWA',
+        nav1: 'Home',
+        nav2: 'Accounts',
+        nav3: 'Obligations',
+        nav4: 'Currencies',
+        nav5: 'Calculator',
+        nav6: 'Insights',
+        nav7: 'AI Assistant',
+        nav8: 'Reports',
+        nav9: 'Forecast',
+        nav10: 'Settings',
         totalCashDzd: 'Total Cash (DZD)',
         requiredCashDzd: 'Required Cash (DZD)',
         excessCashDzd: 'Excess Cash (DZD)',
@@ -734,10 +1010,10 @@
         shortageBadge: 'Shortage',
         currencyDistribution: 'Currency Distribution (Converted to DZD)',
         monthlyCashTrends: 'Monthly Cash Trends (Million DZD)',
-        aiSummaryTitle: 'Financial Summary (From Actual Data)',
+        aiSummaryTitle: 'Financial Summary (Actual Data)',
         financialAlertsTitle: 'Financial Alerts',
         addAccountTitle: 'Add Bank / Cash Account',
-        accNamePh: 'Account name (e.g. Main Operating Account)',
+        accNamePh: 'Account name (e.g. Main BADR Account)',
         accBalancePh: 'Balance in original currency',
         btnAddAccount: 'Add Account',
         colAccount: 'Account',
@@ -745,15 +1021,15 @@
         colRateAndDate: 'FX Rate & Date',
         colDzdAmount: 'DZD Equivalent',
         colActions: 'Actions',
-        obligationsTitle: 'Upcoming Obligations & Cash Reserve (in DZD)',
-        oblNamePh: 'Description (e.g. Payroll & suppliers)',
-        oblAmountDzdPh: 'Upcoming expenses & obligations (DZD)',
-        oblReserveDzdPh: 'Minimum cash reserve to keep (DZD)',
+        obligationsTitle: 'Upcoming Obligations & Cash Reserve (DZD)',
+        oblNamePh: 'Obligations description',
+        oblAmountDzdPh: 'Upcoming expenses (DZD)',
+        oblReserveDzdPh: 'Minimum reserve (DZD)',
         btnSave: 'Save Changes',
-        fxManagementTitle: 'Exchange Rate Management to Algerian Dinar (DZD)',
+        fxManagementTitle: 'Exchange Rates to Algerian Dinar (DZD)',
         fxRatePh: '1 unit value in DZD',
         btnSaveRate: 'Save Manual Rate',
-        btnLiveFx: 'Fetch Live API (Optional)',
+        btnLiveFx: 'Live API (Optional)',
         colCurrency: 'Currency',
         colRateToDzd: 'Rate to DZD',
         colSource: 'Source',
@@ -761,39 +1037,53 @@
         addCustomCurrencyTitle: 'Add Custom Currency',
         newCurrNamePh: 'Currency name',
         btnAddCurrency: 'Add Currency',
+        calcExcessTitle: 'Smart Financial Calculator',
+        calcAvailableCash: 'Available Cash (DZD)',
+        calcMonthlyExp: 'Monthly Expenses (DZD)',
+        calcReserveDays: 'Safety Reserve Days',
+        calcYieldRate: 'Annual Yield Rate (%)',
+        btnCalculate: 'Calculate',
+        btnUseCompanyData: 'Load Company Data',
+        calcFxTitle: 'Instant Currency Converter',
+        calcAmount: 'Amount',
+        calcFrom: 'From',
+        calcTo: 'To',
         insightsSectionTitle: 'Smart Financial Insights',
         assistantTitle: 'AI Financial Assistant',
-        btnClearChat: 'Clear Conversation',
-        chatPlaceholder: 'Ask about excess cash, liquidity, expenses, monthly comparison...',
+        btnClearChat: 'Clear Chat',
+        chatPlaceholder: 'Ask about excess cash, liquidity, expenses...',
         btnSend: 'Send',
-        proxyEndpointPh: 'Secure Gemini backend proxy URL (e.g. /api/gemini-chat)',
-        btnSaveProxy: 'Save Proxy',
-        securityNotice: 'Security Notice: NEVER expose API keys in frontend JavaScript or public GitHub repositories. GitHub Pages is static hosting and cannot securely store secret API credentials on its own; use a backend proxy with environment variables for Gemini, or use the rule-based demo mode grounded strictly in your actual stored data.',
+        securityNotice: 'Security Notice: NEVER expose API keys in frontend JavaScript or public GitHub repos. GitHub Pages is static hosting and cannot secure secret credentials; use a backend proxy with environment variables for Gemini.',
         reportsTitle: 'Financial Reports (PDF / CSV)',
-        reportsDesc: 'Generate reports in the selected language and currency with RTL support for Arabic.',
-        btnExportCsv: 'Export CSV Report',
-        btnExportPdf: 'Export / Print PDF Report',
+        reportsDesc: 'Export reports in your selected language and currency.',
+        btnExportCsv: 'Export CSV',
+        btnExportPdf: 'Export / Print PDF',
+        forecastTitle: '6-Month Cash Forecast',
+        forecastDesc: 'Simulate future cash and surplus based on monthly growth rates.',
+        forecastGrowthLabel: 'Monthly Revenue Growth (%)',
+        forecastExpGrowthLabel: 'Monthly Expense Growth (%)',
+        settingsTitle: 'System & Company Settings',
+        companyNameLabel: 'Company Name',
+        defaultLangLabel: 'Default Language',
+        defaultCurrLabel: 'Display Currency',
+        proxyEndpointPh: 'Secure Gemini backend proxy URL (optional)',
+        btnResetData: 'Reset Demo Data',
         manualTag: 'Manual',
         systemTag: 'Base',
         liveTag: 'Live API',
         deleteBtn: 'Delete',
         suggestedQuestions: [
           'How much excess cash does my company have?',
-          'Why does my company have excess cash?',
           'What is my current liquidity situation?',
           'Are my upcoming expenses covered?',
-          'Is there a potential cash shortage?',
-          'Compare this month with last month',
-          'Explain my financial dashboard',
-          'Which expenses are increasing?',
-          'How much cash should I preserve as a reserve?',
-          'Give me a summary of my financial performance'
+          'Compare this month with last month'
         ]
       }
     };
 
     function getInitialState() {
       return {
+        companyName: '',
         lang: 'ar',
         viewCurrency: 'DZD',
         currencies: structuredClone(DEFAULT_CURRENCIES),
@@ -880,11 +1170,6 @@
         byCurrencyDzd[a.currency] = (byCurrencyDzd[a.currency] || 0) + a.dzdAmount;
       });
 
-      const currentMonthCashDzd = totalCashDzd;
-      const prevMonthCashDzd = Number(state.obligations.prevMonthCashDzd) || 0;
-      const currentExpensesDzd = upcoming;
-      const prevExpensesDzd = Number(state.obligations.prevMonthExpensesDzd) || 0;
-
       return {
         enrichedAccounts,
         totalCashDzd,
@@ -894,11 +1179,19 @@
         excessCashDzd,
         cashShortageDzd,
         byCurrencyDzd,
-        currentMonthCashDzd,
-        prevMonthCashDzd,
-        currentExpensesDzd,
-        prevExpensesDzd
+        currentMonthCashDzd: totalCashDzd,
+        prevMonthCashDzd: Number(state.obligations.prevMonthCashDzd) || 0,
+        currentExpensesDzd: upcoming,
+        prevExpensesDzd: Number(state.obligations.prevMonthExpensesDzd) || 0
       };
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
     function applyLanguage() {
@@ -906,7 +1199,9 @@
       document.documentElement.lang = state.lang;
       document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
       document.body.classList.toggle('ltr', state.lang !== 'ar');
+
       document.getElementById('langSelect').value = state.lang;
+      document.getElementById('setLang').value = state.lang;
 
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
@@ -918,34 +1213,165 @@
         if (t[key]) el.placeholder = t[key];
       });
 
+      if (state.companyName) {
+        document.getElementById('headerCompanyTitle').textContent = state.companyName;
+      }
+
       renderSuggestedChips();
       renderAll();
     }
 
     function populateCurrencySelects() {
       const codes = Object.keys(state.currencies);
-      const viewSel = document.getElementById('viewCurrencySelect');
-      const accSel = document.getElementById('accCurrency');
-      const fxSel = document.getElementById('fxCurrencySelect');
+      const optionsHtml = codes.map(c =>
+        `<option value="${c}">${c} - ${state.currencies[c].name[state.lang] || c} (${state.currencies[c].symbol})</option>`
+      ).join('');
 
+      const viewSel = document.getElementById('viewCurrencySelect');
       viewSel.innerHTML = codes.map(c => `<option value="${c}">${c} (${state.currencies[c].symbol})</option>`).join('');
       viewSel.value = state.viewCurrency;
 
-      accSel.innerHTML = codes.map(c => `<option value="${c}">${c} - ${state.currencies[c].name[state.lang] || state.currencies[c].code}</option>`).join('');
-      if (!accSel.value) accSel.value = 'DZD';
+      const setCurr = document.getElementById('setCurrency');
+      setCurr.innerHTML = optionsHtml;
+      setCurr.value = state.viewCurrency;
 
+      const accSel = document.getElementById('accCurrency');
+      const prevAcc = accSel.value || 'DZD';
+      accSel.innerHTML = optionsHtml;
+      accSel.value = prevAcc;
+
+      const convFrom = document.getElementById('convFrom');
+      const convTo = document.getElementById('convTo');
+      const prevFrom = convFrom.value || 'EUR';
+      const prevTo = convTo.value || 'DZD';
+      convFrom.innerHTML = optionsHtml;
+      convTo.innerHTML = optionsHtml;
+      convFrom.value = prevFrom;
+      convTo.value = prevTo;
+
+      const fxSel = document.getElementById('fxCurrencySelect');
+      const prevFx = fxSel.value;
       const nonDzd = codes.filter(c => c !== 'DZD');
       fxSel.innerHTML = nonDzd.map(c => `<option value="${c}">${c} - ${state.currencies[c].name[state.lang] || c}</option>`).join('');
-      if (fxSel.value && state.currencies[fxSel.value]) {
-        document.getElementById('fxRateInput').value = state.currencies[fxSel.value].rateToDzd;
-        document.getElementById('fxDateInput').value = state.currencies[fxSel.value].updatedAt || '2026-12-14';
+      if (prevFx && state.currencies[prevFx]) fxSel.value = prevFx;
+      const activeFx = state.currencies[fxSel.value];
+      if (activeFx) {
+        document.getElementById('fxRateInput').value = activeFx.rateToDzd;
+        document.getElementById('fxDateInput').value = activeFx.updatedAt || '2026-12-14';
       }
+    }
+
+    function runSmartCalculator() {
+      const cash = parseFloat(document.getElementById('calcCashIn').value) || 0;
+      const exp = parseFloat(document.getElementById('calcExpIn').value) || 0;
+      const days = parseFloat(document.getElementById('calcDaysIn').value) || 30;
+      const yieldPct = parseFloat(document.getElementById('calcYieldIn').value) || 0;
+
+      const dailyBurn = exp / 30;
+      const requiredReserve = dailyBurn * days;
+      const totalNeeded = exp + requiredReserve;
+      const excess = Math.max(0, cash - totalNeeded);
+      const shortage = Math.max(0, totalNeeded - cash);
+      const coverageDays = dailyBurn > 0 ? Math.floor(cash / dailyBurn) : 999;
+      const annualReturn = excess * (yieldPct / 100);
+      const monthlyReturn = annualReturn / 12;
+
+      const box = document.getElementById('calcExcessResult');
+      if (state.lang === 'ar') {
+        box.innerHTML = `
+          <div><strong>الاحتياطي الآمن المحسوب (${days} يوم):</strong> ${formatNumber(requiredReserve)} DZD</div>
+          <div><strong>إجمالي المطلوب (مصروفات + احتياطي):</strong> ${formatNumber(totalNeeded)} DZD</div>
+          <div style="color:var(--success);"><strong>السيولة الفائضة القابلة للتوظيف:</strong> ${formatNumber(excess)} DZD</div>
+          <div style="color:var(--danger);"><strong>العجز المحتمل:</strong> ${formatNumber(shortage)} DZD</div>
+          <div><strong>مدة تغطية السيولة الحالية:</strong> ${coverageDays} يوم</div>
+          <div><strong>العائد المتوقع من استثمار الفائض:</strong> ${formatNumber(monthlyReturn)} DZD/شهر (${formatNumber(annualReturn)} DZD/سنة)</div>
+        `;
+      } else if (state.lang === 'fr') {
+        box.innerHTML = `
+          <div><strong>Réserve de sécurité (${days} j) :</strong> ${formatNumber(requiredReserve)} DZD</div>
+          <div><strong>Total requis :</strong> ${formatNumber(totalNeeded)} DZD</div>
+          <div style="color:var(--success);"><strong>Excédent investissable :</strong> ${formatNumber(excess)} DZD</div>
+          <div style="color:var(--danger);"><strong>Déficit potentiel :</strong> ${formatNumber(shortage)} DZD</div>
+          <div><strong>Autonomie de trésorerie :</strong> ${coverageDays} jours</div>
+          <div><strong>Rendement estimé :</strong> ${formatNumber(monthlyReturn)} DZD/mois (${formatNumber(annualReturn)} DZD/an)</div>
+        `;
+      } else {
+        box.innerHTML = `
+          <div><strong>Calculated Safety Reserve (${days} days):</strong> ${formatNumber(requiredReserve)} DZD</div>
+          <div><strong>Total Required Cash:</strong> ${formatNumber(totalNeeded)} DZD</div>
+          <div style="color:var(--success);"><strong>Investable Excess Cash:</strong> ${formatNumber(excess)} DZD</div>
+          <div style="color:var(--danger);"><strong>Potential Shortage:</strong> ${formatNumber(shortage)} DZD</div>
+          <div><strong>Cash Runway:</strong> ${coverageDays} days</div>
+          <div><strong>Estimated Yield on Excess:</strong> ${formatNumber(monthlyReturn)} DZD/mo (${formatNumber(annualReturn)} DZD/yr)</div>
+        `;
+      }
+    }
+
+    function runCurrencyConverter() {
+      const amt = parseFloat(document.getElementById('convAmount').value) || 0;
+      const fromCode = document.getElementById('convFrom').value || 'EUR';
+      const toCode = document.getElementById('convTo').value || 'DZD';
+      const fromObj = state.currencies[fromCode] || state.currencies.DZD;
+      const toObj = state.currencies[toCode] || state.currencies.DZD;
+
+      const inDzd = amt * fromObj.rateToDzd;
+      const converted = inDzd / (toObj.rateToDzd || 1);
+
+      document.getElementById('convResultBox').innerHTML = `
+        <div style="font-size:1.15rem; font-weight:800;">
+          ${formatNumber(amt)} ${fromObj.symbol} (${fromCode}) = ${formatNumber(converted)} ${toObj.symbol} (${toCode})
+        </div>
+        <div class="kpi-sub" style="margin-top:4px;">
+          DZD: ${formatNumber(inDzd)} د.ج | 1 ${fromCode} = ${formatNumber(fromObj.rateToDzd, 4)} DZD
+        </div>
+      `;
+    }
+
+    function runForecast() {
+      const m = computeMetrics();
+      const revGrowth = (parseFloat(document.getElementById('forecastGrowthIn').value) || 0) / 100;
+      const expGrowth = (parseFloat(document.getElementById('forecastExpIn').value) || 0) / 100;
+
+      let cash = m.totalCashDzd;
+      let exp = m.upcoming;
+      const baseInflow = m.upcoming * 1.12;
+      let inflow = baseInflow;
+
+      const rows = [];
+      for (let i = 1; i <= 6; i++) {
+        inflow = inflow * (1 + revGrowth);
+        exp = exp * (1 + expGrowth);
+        cash = Math.max(0, cash + inflow - exp);
+        const excess = Math.max(0, cash - (exp + m.reserve));
+        rows.push({ month: `+${i}`, inflow, exp, cash, excess });
+      }
+
+      document.getElementById('forecastTableWrap').innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>${state.lang === 'ar' ? 'السيولة المتوقعة' : state.lang === 'fr' ? 'Trésorerie prévue' : 'Projected Cash'}</th>
+              <th>${state.lang === 'ar' ? 'المصروفات المتوقعة' : state.lang === 'fr' ? 'Dépenses prévues' : 'Projected Expenses'}</th>
+              <th>${state.lang === 'ar' ? 'الفائض المتوقع' : state.lang === 'fr' ? 'Excédent prévu' : 'Projected Excess'}</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map(r => `
+              <tr>
+                <td><strong>M${r.month}</strong></td>
+                <td>${formatMoneyFromDzd(r.cash)}</td>
+                <td>${formatMoneyFromDzd(r.exp)}</td>
+                <td><strong>${formatMoneyFromDzd(r.excess)}</strong></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
     }
 
     function generateInsights(m) {
       const list = [];
-      const t = TRANSLATIONS[state.lang];
-
       if (state.lang === 'ar') {
         if (m.excessCashDzd > 0) {
           list.push({
@@ -971,17 +1397,17 @@
         list.push({
           type: expDiff > 0 ? 'warn' : 'ok',
           title: 'تغير المصروفات ومقارنة الشهر',
-          desc: `مصروفات الفترة الحالية ${formatMoneyFromDzd(m.currentExpensesDzd)} مقارنة بـ ${formatMoneyFromDzd(m.prevExpensesDzd)} للشهر السابق. سيولة الشهر السابق كانت ${formatMoneyFromDzd(m.prevMonthCashDzd)}.`
+          desc: `مصروفات الفترة الحالية ${formatMoneyFromDzd(m.currentExpensesDzd)} مقارنة بـ ${formatMoneyFromDzd(m.prevExpensesDzd)} للشهر السابق.`
         });
       } else if (state.lang === 'fr') {
         list.push({
           type: m.excessCashDzd > 0 ? 'ok' : 'warn',
           title: 'Excédent et liquidité',
-          desc: `Trésorerie totale : ${formatMoneyFromDzd(m.totalCashDzd)} | Requise : ${formatMoneyFromDzd(m.requiredCashDzd)} | Excédent : ${formatMoneyFromDzd(m.excessCashDzd)}.`
+          desc: `Trésorerie : ${formatMoneyFromDzd(m.totalCashDzd)} | Requise : ${formatMoneyFromDzd(m.requiredCashDzd)} | Excédent : ${formatMoneyFromDzd(m.excessCashDzd)}.`
         });
         list.push({
           type: m.currentExpensesDzd > m.prevExpensesDzd ? 'warn' : 'ok',
-          title: 'Comparaison mensuelle et dépenses',
+          title: 'Comparaison mensuelle',
           desc: `Dépenses actuelles : ${formatMoneyFromDzd(m.currentExpensesDzd)} contre ${formatMoneyFromDzd(m.prevExpensesDzd)} le mois dernier.`
         });
       } else {
@@ -992,47 +1418,33 @@
         });
         list.push({
           type: m.currentExpensesDzd > m.prevExpensesDzd ? 'warn' : 'ok',
-          title: 'Monthly Cash & Expense Comparison',
-          desc: `Current obligations: ${formatMoneyFromDzd(m.currentExpensesDzd)} vs prior month: ${formatMoneyFromDzd(m.prevExpensesDzd)} (prior cash: ${formatMoneyFromDzd(m.prevMonthCashDzd)}).`
+          title: 'Monthly Comparison',
+          desc: `Current obligations: ${formatMoneyFromDzd(m.currentExpensesDzd)} vs prior month: ${formatMoneyFromDzd(m.prevExpensesDzd)}.`
         });
       }
-
-      return list.map(item => ({
-        ...item,
-        tag: t.surplusBadge
-      }));
+      return list;
     }
 
     function buildLocalRuleAnswer(question, m) {
       const q = question.toLowerCase();
-      const lang = state.lang;
-
-      if (lang === 'ar') {
+      if (state.lang === 'ar') {
         if (q.includes('فائض') || q.includes('excess')) {
-          return `بناءً على بياناتك المسجلة:\n• إجمالي السيولة المحوّلة إلى DZD: ${formatMoneyFromDzd(m.totalCashDzd)}\n• الالتزامات القادمة + الاحتياطي المطلوب: ${formatMoneyFromDzd(m.requiredCashDzd)}\n• السيولة الفائضة: ${formatMoneyFromDzd(m.excessCashDzd)}\nالسبب: رصيد السيولة الحالي يتجاوز مجموع الالتزامات والاحتياطي المحدد.`;
+          return `بناءً على بياناتك المسجلة:\n• إجمالي السيولة المحوّلة إلى DZD: ${formatMoneyFromDzd(m.totalCashDzd)}\n• الالتزامات + الاحتياطي المطلوب: ${formatMoneyFromDzd(m.requiredCashDzd)}\n• السيولة الفائضة: ${formatMoneyFromDzd(m.excessCashDzd)}`;
         }
-        if (q.includes('شهر') || q.includes('مقارن') || q.includes('مصروف') || q.includes('month') || q.includes('expense')) {
-          const diffCash = m.currentMonthCashDzd - m.prevMonthCashDzd;
-          const diffExp = m.currentExpensesDzd - m.prevExpensesDzd;
-          return `مقارنة الفترة الحالية بالشهر السابق:\n• السيولة الحالية: ${formatMoneyFromDzd(m.currentMonthCashDzd)} مقابل ${formatMoneyFromDzd(m.prevMonthCashDzd)} الشهر الماضي (الفرق: ${formatMoneyFromDzd(diffCash)})\n• الالتزامات/المصروفات الحالية: ${formatMoneyFromDzd(m.currentExpensesDzd)} مقابل ${formatMoneyFromDzd(m.prevExpensesDzd)} الشهر الماضي (الفرق: ${formatMoneyFromDzd(diffExp)}).`;
+        if (q.includes('شهر') || q.includes('مقارن')) {
+          return `مقارنة الشهر الحالي بالسابق:\n• السيولة: ${formatMoneyFromDzd(m.currentMonthCashDzd)} مقابل ${formatMoneyFromDzd(m.prevMonthCashDzd)}\n• المصروفات: ${formatMoneyFromDzd(m.currentExpensesDzd)} مقابل ${formatMoneyFromDzd(m.prevExpensesDzd)}`;
         }
-        if (q.includes('احتياط') || q.includes('reserve')) {
-          return `الاحتياطي النقدي المحدد حالياً في النظام هو ${formatMoneyFromDzd(m.reserve)} بالإضافة إلى التزامات قادمة بقيمة ${formatMoneyFromDzd(m.upcoming)}. يُنصح بالإبقاء على الاحتياطي المحدد كحد أدنى للأمان التشغيلي.`;
-        }
-        return `ملخص الوضع المالي الحالي من واقع بيانات التطبيق:\n• إجمالي السيولة: ${formatMoneyFromDzd(m.totalCashDzd)}\n• السيولة المطلوبة: ${formatMoneyFromDzd(m.requiredCashDzd)}\n• السيولة الفائضة: ${formatMoneyFromDzd(m.excessCashDzd)}\n• عجز السيولة: ${formatMoneyFromDzd(m.cashShortageDzd)}\n(ملاحظة: هذه إجابة تحليلية مبنية على بياناتك الفعلية فقط بدون اختلاق أرقام).`;
+        return `ملخص الوضع المالي الحالي من واقع بيانات التطبيق:\n• إجمالي السيولة: ${formatMoneyFromDzd(m.totalCashDzd)}\n• السيولة المطلوبة: ${formatMoneyFromDzd(m.requiredCashDzd)}\n• السيولة الفائضة: ${formatMoneyFromDzd(m.excessCashDzd)}\n• عجز السيولة: ${formatMoneyFromDzd(m.cashShortageDzd)}`;
       }
-
-      if (lang === 'fr') {
-        return `Résumé basé sur vos données enregistrées :\n• Trésorerie totale : ${formatMoneyFromDzd(m.totalCashDzd)}\n• Trésorerie requise : ${formatMoneyFromDzd(m.requiredCashDzd)}\n• Excédent : ${formatMoneyFromDzd(m.excessCashDzd)}\n• Déficit : ${formatMoneyFromDzd(m.cashShortageDzd)}\n• Dépenses actuelles vs mois dernier : ${formatMoneyFromDzd(m.currentExpensesDzd)} vs ${formatMoneyFromDzd(m.prevExpensesDzd)}.`;
+      if (state.lang === 'fr') {
+        return `Données réelles de l’application :\n• Trésorerie totale : ${formatMoneyFromDzd(m.totalCashDzd)}\n• Trésorerie requise : ${formatMoneyFromDzd(m.requiredCashDzd)}\n• Excédent : ${formatMoneyFromDzd(m.excessCashDzd)}\n• Déficit : ${formatMoneyFromDzd(m.cashShortageDzd)}`;
       }
-
-      return `Summary grounded in your stored application data:\n• Total Cash: ${formatMoneyFromDzd(m.totalCashDzd)}\n• Required Cash: ${formatMoneyFromDzd(m.requiredCashDzd)}\n• Excess Cash: ${formatMoneyFromDzd(m.excessCashDzd)}\n• Cash Shortage: ${formatMoneyFromDzd(m.cashShortageDzd)}\n• Current obligations vs prior month: ${formatMoneyFromDzd(m.currentExpensesDzd)} vs ${formatMoneyFromDzd(m.prevExpensesDzd)}.`;
+      return `Actual stored application data:\n• Total Cash: ${formatMoneyFromDzd(m.totalCashDzd)}\n• Required Cash: ${formatMoneyFromDzd(m.requiredCashDzd)}\n• Excess Cash: ${formatMoneyFromDzd(m.excessCashDzd)}\n• Cash Shortage: ${formatMoneyFromDzd(m.cashShortageDzd)}`;
     }
 
     async function askAssistant(question) {
       const trimmed = question.trim();
       if (!trimmed) return;
-
       const m = computeMetrics();
       state.chatHistory.push({ role: 'user', text: trimmed });
 
@@ -1048,15 +1460,11 @@
                 totalCashDzd: m.totalCashDzd,
                 requiredCashDzd: m.requiredCashDzd,
                 excessCashDzd: m.excessCashDzd,
-                cashShortageDzd: m.cashShortageDzd,
-                upcomingExpensesDzd: m.upcoming,
-                reserveDzd: m.reserve,
-                prevMonthCashDzd: m.prevMonthCashDzd,
-                prevMonthExpensesDzd: m.prevExpensesDzd
+                cashShortageDzd: m.cashShortageDzd
               }
             })
           });
-          if (!res.ok) throw new Error('Proxy response not OK');
+          if (!res.ok) throw new Error('Proxy failed');
           const data = await res.json();
           state.chatHistory.push({ role: 'ai', text: data.reply || buildLocalRuleAnswer(trimmed, m) });
         } catch {
@@ -1065,7 +1473,6 @@
       } else {
         state.chatHistory.push({ role: 'ai', text: buildLocalRuleAnswer(trimmed, m) });
       }
-
       saveState();
       renderChat();
     }
@@ -1089,14 +1496,6 @@
       });
     }
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
     function renderAll() {
       populateCurrencySelects();
       const m = computeMetrics();
@@ -1114,21 +1513,16 @@
       document.getElementById('kpiShortageCash').textContent = formatMoneyFromDzd(m.cashShortageDzd);
       document.getElementById('kpiShortageCashAlt').textContent = `${formatNumber(m.cashShortageDzd)} DZD`;
 
-      const distEl = document.getElementById('currencyDistList');
-      const distEntries = Object.entries(m.byCurrencyDzd);
-      distEl.innerHTML = distEntries.length
-        ? distEntries.map(([code, dzdVal]) => `
-            <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--border);">
-              <strong>${code} (${state.currencies[code]?.symbol || ''})</strong>
-              <span>${formatMoneyFromDzd(dzdVal)}</span>
-            </div>
-          `).join('')
-        : '-';
+      document.getElementById('currencyDistList').innerHTML = Object.entries(m.byCurrencyDzd).map(([code, dzdVal]) => `
+        <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--border);">
+          <strong>${code} (${state.currencies[code]?.symbol || ''})</strong>
+          <span>${formatMoneyFromDzd(dzdVal)}</span>
+        </div>
+      `).join('');
 
-      const chartEl = document.getElementById('monthlyChart');
-      const series = [...state.monthlyHistory, { month: '12', cashDzd: m.totalCashDzd, expenseDzd: m.upcoming }];
+      const series = [...state.monthlyHistory, { month: '12', cashDzd: m.totalCashDzd }];
       const maxVal = Math.max(...series.map(s => s.cashDzd), 1);
-      chartEl.innerHTML = series.map(s => {
+      document.getElementById('monthlyChart').innerHTML = series.map(s => {
         const pct = Math.max(8, Math.round((s.cashDzd / maxVal) * 100));
         return `
           <div class="bar-col">
@@ -1145,9 +1539,8 @@
       document.getElementById('dashAlerts').innerHTML = insights.map(ins =>
         `<div class="insight-item ${ins.type}"><strong>${escapeHtml(ins.title)}:</strong> ${escapeHtml(ins.desc)}</div>`
       ).join('');
-
       document.getElementById('insightsList').innerHTML = insights.map(ins =>
-        `<div class="insight-item ${ins.type}"><strong>${escapeHtml(ins.title)}</strong><p style="margin:6px 0 0;">${escapeHtml(ins.desc)}</p></div>`
+        `<div class="insight-item ${ins.type}"><strong>${escapeHtml(ins.title)}</strong><p style="margin:5px 0 0;">${escapeHtml(ins.desc)}</p></div>`
       ).join('');
 
       document.getElementById('accountsTableBody').innerHTML = m.enrichedAccounts.map(acc => {
@@ -1177,8 +1570,8 @@
       document.getElementById('oblName').value = state.obligations.label || '';
       document.getElementById('oblAmountDzd').value = state.obligations.upcomingExpensesDzd || 0;
       document.getElementById('oblReserveDzd').value = state.obligations.reserveDzd || 0;
-      document.getElementById('obligationsSummary').textContent =
-        `${formatMoneyFromDzd(m.upcoming)} + ${formatMoneyFromDzd(m.reserve)} = ${formatMoneyFromDzd(m.requiredCashDzd)}`;
+      document.getElementById('obligationsSummary').innerHTML =
+        `<strong>${t.requiredCashDzd}:</strong> ${formatMoneyFromDzd(m.upcoming)} + ${formatMoneyFromDzd(m.reserve)} = <strong>${formatMoneyFromDzd(m.requiredCashDzd)}</strong>`;
 
       document.getElementById('fxTableBody').innerHTML = Object.values(state.currencies).map(c => {
         const srcText = c.code === 'DZD' ? t.systemTag : (c.source === 'live' ? t.liveTag : t.manualTag);
@@ -1192,6 +1585,15 @@
         `;
       }).join('');
 
+      if (!document.getElementById('calcCashIn').value) {
+        document.getElementById('calcCashIn').value = Math.round(m.totalCashDzd);
+        document.getElementById('calcExpIn').value = Math.round(m.upcoming);
+      }
+      runSmartCalculator();
+      runCurrencyConverter();
+      runForecast();
+
+      document.getElementById('setCompanyName').value = state.companyName || '';
       document.getElementById('proxyEndpointInput').value = state.proxyEndpoint || '';
       renderChat();
 
@@ -1217,12 +1619,13 @@
       `;
     }
 
-    document.querySelectorAll('.tab-btn').forEach(btn => {
+    document.querySelectorAll('.nav-item').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
         document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
         btn.classList.add('active');
         document.getElementById('page-' + btn.getAttribute('data-tab')).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     });
 
@@ -1325,6 +1728,21 @@
       renderAll();
     });
 
+    document.getElementById('btnRunCalc').addEventListener('click', runSmartCalculator);
+    document.getElementById('btnLoadRealDataToCalc').addEventListener('click', () => {
+      const m = computeMetrics();
+      document.getElementById('calcCashIn').value = Math.round(m.totalCashDzd);
+      document.getElementById('calcExpIn').value = Math.round(m.upcoming);
+      runSmartCalculator();
+    });
+
+    ['convAmount', 'convFrom', 'convTo'].forEach(id => {
+      document.getElementById(id).addEventListener('input', runCurrencyConverter);
+      document.getElementById(id).addEventListener('change', runCurrencyConverter);
+    });
+
+    document.getElementById('btnRunForecast').addEventListener('click', runForecast);
+
     document.getElementById('btnSendChat').addEventListener('click', () => {
       const input = document.getElementById('chatInput');
       askAssistant(input.value);
@@ -1344,9 +1762,19 @@
       renderChat();
     });
 
-    document.getElementById('btnSaveProxy').addEventListener('click', () => {
+    document.getElementById('btnSaveSettings').addEventListener('click', () => {
+      state.companyName = document.getElementById('setCompanyName').value.trim();
+      state.lang = document.getElementById('setLang').value;
+      state.viewCurrency = document.getElementById('setCurrency').value;
       state.proxyEndpoint = document.getElementById('proxyEndpointInput').value.trim();
       saveState();
+      applyLanguage();
+    });
+
+    document.getElementById('btnResetDemo').addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY);
+      state = getInitialState();
+      applyLanguage();
     });
 
     document.getElementById('btnExportCsv').addEventListener('click', () => {
